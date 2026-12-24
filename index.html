@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FieldSync CRM — Shri Gurushiddeshwar Trading Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0A1120;
+      --navy-soft: #141E33;
+      --cream: #F9F7F2;
+      --card: #FFFFFF;
+      --gold: #C69C3A;
+      --gold-light: #FBF4E2;
+      --gold-border: #E8D298;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E5E0D5;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --shadow: 0 4px 20px rgba(10, 17, 32, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+    }
+
+    /* Prevent iOS zoom on focus & double tap */
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 16px !important;
+      touch-action: manipulation;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="search"],
+    textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    input[type="date"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      text-align: center;
+      background: #F8F6F1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell */
+    #appShell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--cream);
+      position: relative;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 560px) {
+      body {
+        background: #E9E4D8;
+        padding: 18px 0;
+      }
+      #appShell {
+        min-height: calc(100dvh - 36px);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(10, 17, 32, 0.18);
+      }
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: max(12px, env(safe-area-inset-top)) 16px 14px;
+      box-shadow: 0 6px 24px rgba(10, 17, 32, 0.22);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #E4BE63);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FACC15;
+    }
+
+    .sync-dot.synced { background: #22C55E; }
+    .sync-dot.offline { background: #F59E0B; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Session Lock Bar */
+    .session-bar {
+      background: var(--gold-light);
+      color: var(--navy);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .session-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .session-pin {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .session-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8A691B;
+    }
+
+    .session-place {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-change {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px !important;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .view {
+      display: none;
+      padding: 14px 14px 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Segmented Toggle */
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ECE7DA;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px !important;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(10, 17, 32, 0.16);
+    }
+
+    /* Cards & Forms */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-chip-btn {
+      background: var(--gold-light);
+      color: #7A5C12;
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px !important;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: #F8F6F1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--gold);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(198, 156, 58, 0.18);
+    }
+
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chip-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .date-chip {
+      border: 1px solid var(--border);
+      background: #F8F6F1;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 13px !important;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .date-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #F8F6F1;
+      border: 1px solid var(--border);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--green);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(10, 17, 32, 0.18);
+      transition: transform 0.1s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      background: #F3EFE6;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px !important;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      background: var(--green);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px !important;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px !important;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Autocomplete dropdown */
+    .ref-wrap {
+      position: relative;
+    }
+
+    .ref-dropdown {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(10, 17, 32, 0.14);
+      max-height: 190px;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .ref-dropdown.open {
+      display: block;
+    }
+
+    .ref-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1ECE2;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .ref-item:last-child { border-bottom: none; }
+    .ref-item:active { background: var(--gold-light); }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px !important;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-gold { background: var(--gold-light); color: #8A691B; border: 1px solid var(--gold-border); }
+    .badge-amber { background: var(--amber-bg); color: #92400E; }
+    .badge-green { background: var(--green-bg); color: #166534; }
+    .badge-red { background: var(--red-bg); color: #991B1B; }
+    .badge-navy { background: #E2E8F0; color: var(--navy); }
+
+    /* Record Cards */
+    .rec-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .rec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .rec-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .rec-meta {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .rec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: #F8F6F1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      background: var(--navy);
+      color: #94A3B8;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px max(10px, env(safe-area-inset-bottom));
+      z-index: 45;
+      box-shadow: 0 -6px 24px rgba(10, 17, 32, 0.22);
+    }
+
+    @media (min-width: 560px) {
+      .bottom-nav {
+        bottom: 18px;
+        border-radius: 0 0 28px 28px;
+      }
+    }
+
+    body.keyboard-open .bottom-nav {
+      display: none !important;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px !important;
+      font-weight: 600;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Modals & Sheets (Fully hidden when closed - no peeking handle!) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 17, 32, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      padding: 12px 18px max(22px, env(safe-area-inset-bottom));
+      animation: sheetUp 0.22s ease;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(32px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Fullscreen Login Overlay */
+    #loginScreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, var(--navy) 0%, #16233D 100%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #loginScreen.hidden {
+      display: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    /* Save Burst Overlay */
+    #saveToast {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    #saveToast.show {
+      display: flex;
+    }
+
+    .save-burst {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 20px 26px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(10,17,32,0.35);
+      animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .save-check {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Permission Switches */
+    .perm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #F1ECE2;
+      font-size: 13px;
+    }
+
+    .perm-row:last-child { border-bottom: none; }
+
+    .dup-warn {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--amber-bg);
+      color: #92400E;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dup-warn.show { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .audit-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #F1ECE2;
+      font-size: 13px;
+    }
+
+    .audit-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <div class="brand-icon" style="width:44px;height:44px;font-size:22px;">⚡</div>
+        <div>
+          <div style="font-size:20px;font-weight:800;color:var(--navy);">FieldSync CRM</div>
+          <div style="font-size:12px;color:var(--muted);">Shri Gurushiddeshwar Trading Co. • APMC Hubballi</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">User ID</label>
+        <input id="loginUserId" class="input" type="text" placeholder="e.g., pranav" autocomplete="username" autocapitalize="none" enterkeyhint="next" />
+      </div>
+      <div class="field">
+        <label class="field-label">PIN / Password</label>
+        <input id="loginPin" class="input tabular" type="password" inputmode="numeric" placeholder="Enter PIN" autocomplete="current-password" enterkeyhint="done" />
+      </div>
+      <div id="loginError" style="color:var(--red);font-size:13px;font-weight:600;margin-bottom:12px;display:none;"></div>
+      <button type="button" class="btn-primary" onclick="handleLogin()">Sign In</button>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:14px;">
+        Offline-first • Real-time sync across all shop devices
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="appShell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <div style="min-width:0;">
+            <div class="brand-title">FieldSync <span style="color:var(--gold);">CRM</span></div>
+            <div class="brand-sub" id="headerUserSub">APMC Hubballi</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="sync-pill">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">Syncing</span>
+          </div>
+          <button type="button" class="icon-btn" title="Export CSV" onclick="openExportModal()" aria-label="Export">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button type="button" class="icon-btn" title="Switch User" onclick="handleLogout()" aria-label="Logout">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="session-bar">
+        <div class="session-left">
+          <div class="session-pin">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div style="min-width:0;">
+            <div class="session-label">SESSION LOCKED 🔒</div>
+            <div class="session-place" id="currentPlaceDisplay">Kundgol</div>
+          </div>
+        </div>
+        <button type="button" class="btn-change" onclick="openPlaceModal()">Change</button>
+      </div>
+    </header>
+
+    <!-- VIEW: Quick Add -->
+    <main id="view-quick-add" class="view active">
+      <div class="seg-toggle">
+        <button type="button" id="segFarmer" class="seg-btn active" onclick="setFormMode('farmer')">🌾 Add Farmer</button>
+        <button type="button" id="segDriver" class="seg-btn" onclick="setFormMode('driver')">🚚 Add Driver</button>
+      </div>
+
+      <!-- Farmer Form -->
+      <div id="farmerFormCard" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="font-size:15px;font-weight:800;color:var(--navy);" id="farmerFormTitle">New Farmer Entry</div>
+          <button type="button" class="mini-chip-btn" onclick="importFromContacts('farmer')">📇 Import Contact</button>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="farmerName">Farmer Name (Optional — blank saves as Unknown)</label>
+            <div class="field-actions">
+              <button type="button" class="mini-chip-btn" onclick="pasteInto('farmerName')">Paste</button>
+              <button type="button" class="mini-chip-btn" onclick="copyFrom('farmerName')">Copy</button>
+            </div>
+          </div>
+          <input id="farmerName" class="input" type="text" placeholder="Leave blank for Unknown Farmer" enterkeyhint="next" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="farmerPhone">Phone No. *</label>
+              <span class="tabular" id="phoneCount" style="font-size:11px;font-weight:700;color:var(--muted);">0/10</span>
+            </div>
+            <input id="farmerPhone" class="input tabular" type="tel" inputmode="numeric" maxlength="10" placeholder="9845201894" enterkeyhint="next" />
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="farmerAltPhone">Alt Phone</label>
+              <button type="button" class="mini-chip-btn" onclick="pasteInto('farmerPhone', true)">Paste</button>
+            </div>
+            <input id="farmerAltPhone" class="input tabular" type="tel" inputmode="numeric" maxlength="10" placeholder="Optional" enterkeyhint="next" />
+          </div>
+        </div>
+        <div id="dupWarn" class="dup-warn"></div>
+
+        <div class="field ref-wrap" style="margin-top:12px;">
+          <div class="field-head">
+            <label class="field-label" for="referredByInput">Referred By (Optional)</label>
+            <span class="badge badge-gold" id="refLinkStatus">Unlinked</span>
+          </div>
+          <input id="referredByInput" class="input" type="text" placeholder="Search farmer name or phone..." autocomplete="off" enterkeyhint="next" />
+          <div id="refDropdown" class="ref-dropdown"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="driverSelect">Driver / Vehicle</label>
+            <button type="button" class="mini-chip-btn" onclick="setFormMode('driver')">+ Add New Driver</button>
+          </div>
+          <select id="driverSelect" class="select"></select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" style="display:block;margin-bottom:6px;">Expected Arrival Date</label>
+          <div class="chip-row">
+            <button type="button" class="date-chip active" data-offset="0" onclick="setQuickDate(0)">Today</button>
+            <button type="button" class="date-chip" data-offset="1" onclick="setQuickDate(1)">Tomorrow</button>
+            <button type="button" class="date-chip" data-offset="3" onclick="setQuickDate(3)">+3 Days</button>
+          </div>
+          <input id="arrivalDate" type="date" />
+        </div>
+
+        <div class="field">
+          <div class="toggle-row">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--navy);">WhatsApp Reminder</div>
+              <div style="font-size:11px;color:var(--muted);">Show in Today's reminder queue</div>
+            </div>
+            <label class="switch">
+              <input id="waReminderToggle" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="farmerNotes" style="display:block;margin-bottom:6px;">Produce / Notes</label>
+          <textarea id="farmerNotes" class="textarea" placeholder="e.g., Byadgi Chilli ~40 bags, morning arrival"></textarea>
+        </div>
+
+        <button type="button" class="btn-primary" id="saveFarmerBtn" onclick="saveFarmer()">✓ Save &amp; Stay in Kundgol</button>
+        <button type="button" id="cancelEditBtn" class="btn-secondary" style="width:100%;margin-top:8px;display:none;" onclick="resetFarmerForm()">Cancel Edit</button>
+      </div>
+
+      <!-- Driver Form -->
+      <div id="driverFormCard" class="card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="font-size:15px;font-weight:800;color:var(--navy);">New Driver Entry</div>
+          <button type="button" class="mini-chip-btn" onclick="importFromContacts('driver')">📇 Import Contact</button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="driverName" style="display:block;margin-bottom:6px;">Driver Name *</label>
+          <input id="driverName" class="input" type="text" placeholder="e.g., Manjunath" enterkeyhint="next" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="driverPhone" style="display:block;margin-bottom:6px;">Phone No. *</label>
+            <input id="driverPhone" class="input tabular" type="tel" inputmode="numeric" maxlength="14" placeholder="9900112233" enterkeyhint="next" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="driverVehicle" style="display:block;margin-bottom:6px;">Vehicle No.</label>
+            <input id="driverVehicle" class="input" type="text" placeholder="KA-25-F-4320" enterkeyhint="next" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="driverNotes" style="display:block;margin-bottom:6px;">Route / Notes</label>
+          <textarea id="driverNotes" class="textarea" placeholder="e.g., Tata Ace, daily Kundgol to Hubballi"></textarea>
+        </div>
+        <button type="button" class="btn-primary" id="saveDriverBtn" onclick="saveDriver()">✓ Save Driver</button>
+      </div>
+    </main>
+
+    <!-- VIEW: Reminders -->
+    <main id="view-reminders" class="view">
+      <div class="filter-row">
+        <button type="button" class="pill active" onclick="setRemFilter('today', this)">Today</button>
+        <button type="button" class="pill" onclick="setRemFilter('overdue', this)">Overdue</button>
+        <button type="button" class="pill" onclick="setRemFilter('tomorrow', this)">Tomorrow</button>
+        <button type="button" class="pill" onclick="setRemFilter('all', this)">All Upcoming</button>
+      </div>
+      <div id="remindersList"></div>
+    </main>
+
+    <!-- VIEW: Directory -->
+    <main id="view-directory" class="view">
+      <div class="card" style="padding:12px;">
+        <input id="dirSearch" class="input" type="search" placeholder="Search farmer, phone, village, driver..." oninput="renderDirectory()" />
+      </div>
+      <div class="filter-row">
+        <button type="button" class="pill active" onclick="setDirFilter('all', this)">All Farmers</button>
+        <button type="button" class="pill" onclick="setDirFilter('pending', this)">Pending Name</button>
+        <button type="button" class="pill" onclick="setDirFilter('place', this)">Current Place</button>
+        <button type="button" class="pill" onclick="setDirFilter('drivers', this)">Drivers</button>
+      </div>
+      <div id="directoryList"></div>
+    </main>
+
+    <!-- VIEW: History -->
+    <main id="view-history" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:16px;font-weight:800;color:var(--navy);">Daily Visit History</div>
+            <div style="font-size:12px;color:var(--muted);">Places visited &amp; entries logged (IST)</div>
+          </div>
+          <input id="historyDate" type="date" style="width:148px !important;padding:8px 10px;" onchange="renderHistory()" />
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num tabular" id="histPlacesCount">0</div><div class="stat-lbl">Places</div></div>
+          <div class="stat-box"><div class="stat-num tabular" id="histFarmersCount">0</div><div class="stat-lbl">Farmers</div></div>
+          <div class="stat-box"><div class="stat-num tabular" id="histDriversCount">0</div><div class="stat-lbl">Drivers</div></div>
+        </div>
+      </div>
+      <div id="historyRoutes"></div>
+    </main>
+
+    <!-- VIEW: Admin (Visible ONLY to admin pranav) -->
+    <main id="view-admin" class="view">
+      <div class="card">
+        <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;">Team &amp; Permissions</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Manage staff accounts &amp; access rights (synced live)</div>
+        <div id="adminUsersList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="font-size:16px;font-weight:800;color:var(--navy);">Live Activity &amp; Audit Log</div>
+          <span class="badge badge-gold">Admin Only</span>
+        </div>
+        <div id="adminAuditList" style="max-height:360px;overflow-y:auto;"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button type="button" class="nav-btn active" data-tab="quick-add" onclick="switchTab('quick-add')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Quick Add
+      </button>
+      <button type="button" class="nav-btn" data-tab="reminders" onclick="switchTab('reminders')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Reminders
+      </button>
+      <button type="button" class="nav-btn" data-tab="directory" onclick="switchTab('directory')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Directory
+      </button>
+      <button type="button" class="nav-btn" data-tab="history" onclick="switchTab('history')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        History
+      </button>
+      <button type="button" class="nav-btn" id="navAdminBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin
+      </button>
+    </nav>
+  </div>
+
+  <!-- Place Picker Modal -->
+  <div id="placeModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('placeModal')">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">
+        <span>Switch Locked Village</span>
+        <button type="button" class="btn-secondary" onclick="closeModal('placeModal')">Close</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input id="newPlaceInput" class="input" type="text" placeholder="Add new village / place..." />
+        <button type="button" class="btn-change" onclick="addPlace()">+ Add</button>
+      </div>
+      <div id="placesModalList" style="display:grid;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('profileModal')">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">
+        <span id="profileTitle">Profile</span>
+        <button type="button" class="btn-secondary" onclick="closeModal('profileModal')">Close</button>
+      </div>
+      <div id="profileBody"></div>
+    </div>
+  </div>
+
+  <!-- Duplicate Phone Conflict Modal -->
+  <div id="dupModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title"><span>Duplicate Number Found</span></div>
+      <div id="dupModalText" style="font-size:14px;color:var(--text);margin-bottom:14px;line-height:1.5;"></div>
+      <div style="display:grid;gap:8px;">
+        <button type="button" class="btn-primary" onclick="resolveDup('replace')">Replace with New Name</button>
+        <button type="button" class="btn-secondary" onclick="resolveDup('both')">Save Both Names (Old / New)</button>
+        <button type="button" class="btn-secondary" onclick="resolveDup('keep')">Keep Old Name (Update Notes Only)</button>
+        <button type="button" class="btn-danger" onclick="closeModal('dupModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export CSV Modal (PIN Protected) -->
+  <div id="exportModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('exportModal')">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">
+        <span>Export Filtered CSV</span>
+        <button type="button" class="btn-secondary" onclick="closeModal('exportModal')">Close</button>
+      </div>
+      <div class="field">
+        <label class="field-label" style="display:block;margin-bottom:6px;">Filter by Village</label>
+        <select id="expPlace" class="select"></select>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" style="display:block;margin-bottom:6px;">From Date</label>
+          <input id="expFrom" type="date" />
+        </div>
+        <div class="field">
+          <label class="field-label" style="display:block;margin-bottom:6px;">To Date</label>
+          <input id="expTo" type="date" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" style="display:block;margin-bottom:6px;">Admin Download PIN</label>
+        <input id="expPin" class="input tabular" type="password" inputmode="numeric" placeholder="Enter PIN (default: 1234)" />
+      </div>
+      <button type="button" class="btn-primary" onclick="executeCsvExport()">Download CSV to Device</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">
+        Direct local download only • Logged in Admin Audit Trail
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Burst Toast -->
+  <div id="saveToast">
+    <!-- Post-Call Notes Modal -->
+<div id="callNoteModal" class="modal-backdrop" onclick="if(event.target===this) closeCallNoteModal()">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">
+      <span>Post-Call Notes</span>
+      <button type="button" class="btn-secondary" onclick="closeCallNoteModal()">Skip</button>
+    </div>
+    <div id="callNoteWho" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></div>
+
+    <div class="field" id="callNoteNameWrap" style="display:none;">
+      <label class="field-label" style="display:block;margin-bottom:6px;">Save Real Name (Optional)</label>
+      <input id="callNoteFarmerName" class="input" type="text" placeholder="Enter farmer's real name..." />
+    </div>
+
+    <div class="field">
+      <label class="field-label" style="display:block;margin-bottom:6px;">Call Outcome / Notes</label>
+      <div class="chip-row" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;">
+        <button type="button" class="date-chip" onclick="appendCallChip('Picked up')">Picked up</button>
+        <button type="button" class="date-chip" onclick="appendCallChip('No answer')">No answer</button>
+        <button type="button" class="date-chip" onclick="appendCallChip('Coming tomorrow')">Coming tomorrow</button>
+        <button type="button" class="date-chip" onclick="appendCallChip('Call back later')">Call back later</button>
+      </div>
+      <textarea id="callNoteText" class="textarea" placeholder="What did you discuss? e.g., Bringing 40 bags chilli morning..."></textarea>
+    </div>
+
+    <button type="button" class="btn-primary" onclick="saveCallNote()">✓ Save Call Note</button>
+  </div>
+</div>
+    <div class="save-burst">
+      <div class="save-check">✓</div>
+      <div style="font-size:16px;font-weight:800;" id="saveToastTitle">Saved!</div>
+      <div style="font-size:12px;color:#CBD5E1;margin-top:2px;" id="saveToastSub"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, onSnapshot,
+      enableIndexedDbPersistence, query, orderBy, limit
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    ['farmerPhone', 'farmerAltPhone', 'driverPhone'].forEach((id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  el.addEventListener('input', () => {
+    const digitsOnly = el.value.replace(/\D/g, '');
+    // If pasted with +91 or leading 0, take the last 10 digits; otherwise cap at first 10
+    const normalized = digitsOnly.length > 10 && /^(91|0)/.test(digitsOnly)
+      ? digitsOnly.slice(-10)
+      : digitsOnly.slice(0, 10);
+
+    if (el.value !== normalized) {
+      el.value = normalized;
+    }
+
+    if (id === 'farmerPhone') {
+      document.getElementById('phoneCount').textContent = `${normalized.length}/10`;
+    }
+  });
+});
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBIY4o3nHxCYRL0Bi8M-Sn1OWvNvbMQwxg",
+      authDomain: "fieldsynccmr.firebaseapp.com",
+      projectId: "fieldsynccmr",
+      storageBucket: "fieldsynccmr.firebasestorage.app",
+      messagingSenderId: "292874734279",
+      appId: "1:292874734279:web:40a72514f20df66caf8ce2",
+      measurementId: "G-BHD8CN9KZ2"
+    };
+
+    const LS_KEY = 'fieldsync_crm_cache_v3';
+    const USER_KEY = 'fieldsync_session_user_v3';
+    const PLACE_KEY = 'fieldsync_locked_place_v3';
+
+    const DEFAULT_USERS = {
+      pranav: {
+        id: 'pranav', name: 'Pranav', pin: '1234', role: 'admin', enabled: true,
+        perms: { canAddEdit: true, canDelete: true, canExport: true, canViewAllPlaces: true }
+      },
+      staff1: {
+        id: 'staff1', name: 'Field Staff 1', pin: '1111', role: 'staff', enabled: true,
+        perms: { canAddEdit: true, canDelete: false, canExport: false, canViewAllPlaces: true }
+      },
+      staff2: {
+        id: 'staff2', name: 'Field Staff 2', pin: '2222', role: 'staff', enabled: true,
+        perms: { canAddEdit: true, canDelete: false, canExport: false, canViewAllPlaces: true }
+      }
+    };
+
+    let state = {
+      places: ['Kundgol', 'Hubballi Rural', 'Kalghatgi', 'Belavatgi', 'Thadal'],
+      farmers: [],
+      drivers: [],
+      users: structuredClone(DEFAULT_USERS),
+      auditLogs: [],
+      visitLogs: []
+    };
+
+    let db = null;
+    let isCloudReady = false;
+    let currentUser = null;
+    let currentPlace = localStorage.getItem(PLACE_KEY) || 'Kundgol';
+    let editingFarmerId = null;
+    let remFilter = 'today';
+    let dirFilter = 'all';
+    let pendingDupData = null;
+
+    // Helpers
+    function todayIST() {
+      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    }
+
+    function addDaysIST(offset) {
+      const d = new Date(Date.now() + offset * 86400000);
+      return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    }
+
+    function formatTimeIST(iso) {
+      return new Date(iso || Date.now()).toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).toUpperCase();
+    }
+
+    function cleanPhone(v) {
+      const digits = String(v || '').replace(/\D/g, '');
+      return digits.length > 10 ? digits.slice(-10) : digits;
+    }
+
+    function haptic(ms = 14) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch {}
+      }
+    }
+
+    function uid(prefix = 'id') {
+      if (crypto && crypto.randomUUID) return `${prefix}_${crypto.randomUUID()}`;
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+
+    function saveLocalCache() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            users: { ...structuredClone(DEFAULT_USERS), ...(parsed.users || {}) }
+          };
+        }
+      } catch {}
+    }
+
+    function setSyncStatus(status, label) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+      dot.className = 'sync-dot ' + (status === 'synced' ? 'synced' : status === 'offline' ? 'offline' : '');
+      txt.textContent = label;
+    }
+
+    // Cloud Init
+    async function initFirebase() {
+      loadLocalCache();
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+        try { await enableIndexedDbPersistence(db); } catch {}
+        await signInAnonymously(auth);
+        isCloudReady = true;
+        setSyncStatus('synced', 'Synced');
+        attachListeners();
+      } catch (err) {
+        console.warn('Offline/Local mode:', err);
+        setSyncStatus('offline', 'Local');
+      }
+    }
+
+    function attachListeners() {
+      if (!db) return;
+      onSnapshot(collection(db, 'farmers'), snap => {
+        state.farmers = snap.docs.map(d => d.data());
+        saveLocalCache();
+        refreshAllViews();
+      });
+      onSnapshot(collection(db, 'drivers'), snap => {
+        state.drivers = snap.docs.map(d => d.data());
+        saveLocalCache();
+        populateDriverSelect();
+        refreshAllViews();
+      });
+      onSnapshot(collection(db, 'places'), snap => {
+        const names = snap.docs.map(d => d.data().name).filter(Boolean);
+        if (names.length) {
+          state.places = Array.from(new Set([...state.places, ...names]));
+          saveLocalCache();
+          renderPlacesModal();
+        }
+      });
+      onSnapshot(collection(db, 'app_users'), snap => {
+        if (!snap.empty) {
+          const map = { ...structuredClone(DEFAULT_USERS) };
+          snap.docs.forEach(d => { map[d.id] = d.data(); });
+          state.users = map;
+          saveLocalCache();
+          if (currentUser && state.users[currentUser.id]) currentUser = state.users[currentUser.id];
+          renderAdminPanel();
+        }
+      });
+      onSnapshot(query(collection(db, 'audit_logs'), orderBy('ts', 'desc'), limit(120)), snap => {
+        state.auditLogs = snap.docs.map(d => d.data());
+        saveLocalCache();
+        renderAdminPanel();
+      });
+      onSnapshot(collection(db, 'visit_logs'), snap => {
+        state.visitLogs = snap.docs.map(d => d.data());
+        saveLocalCache();
+        renderHistory();
+      });
+    }
+
+    async function cloudSet(colName, id, data) {
+      saveLocalCache();
+      if (isCloudReady && db) {
+        try {
+          await setDoc(doc(db, colName, id), data, { merge: true });
+          setSyncStatus('synced', 'Synced');
+        } catch {
+          setSyncStatus('offline', 'Queued');
+        }
+      }
+    }
+
+    async function logAudit(action, details) {
+      const entry = {
+        id: uid('aud'),
+        userId: currentUser ? currentUser.id : 'system',
+        userName: currentUser ? currentUser.name : 'System',
+        action,
+        details,
+        date: todayIST(),
+        ts: new Date().toISOString()
+      };
+      state.auditLogs.unshift(entry);
+      if (state.auditLogs.length > 200) state.auditLogs.length = 200;
+      await cloudSet('audit_logs', entry.id, entry);
+    }
+
+    async function recordPlaceVisit(placeName) {
+      if (!currentUser) return;
+      const date = todayIST();
+      const id = `${date}_${currentUser.id}`;
+      let log = state.visitLogs.find(v => v.id === id);
+      if (!log) {
+        log = { id, date, userId: currentUser.id, userName: currentUser.name, stops: [] };
+        state.visitLogs.push(log);
+      }
+      const last = log.stops[log.stops.length - 1];
+      if (!last || last.place !== placeName) {
+        log.stops.push({ place: placeName, time: new Date().toISOString() });
+        await cloudSet('visit_logs', id, log);
+      }
+    }
+
+    // Auth
+    window.handleLogin = async function() {
+      const id = document.getElementById('loginUserId').value.trim().toLowerCase();
+      const pin = document.getElementById('loginPin').value.trim();
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+
+      const user = state.users[id];
+      if (!user || user.pin !== pin) {
+        errEl.textContent = 'Invalid User ID or PIN.';
+        errEl.style.display = 'block';
+        haptic(40);
+        return;
+      }
+      if (!user.enabled) {
+        errEl.textContent = 'This account is disabled by Admin.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      currentUser = user;
+      localStorage.setItem(USER_KEY, user.id);
+      document.getElementById('loginScreen').classList.add('hidden');
+      applyUserUI();
+      await logAudit('LOGIN', `Logged in from ${navigator.platform || 'device'}`);
+      await recordPlaceVisit(currentPlace);
+      refreshAllViews();
+      haptic(20);
+    };
+
+    window.handleLogout = async function() {
+      if (currentUser) await logAudit('LOGOUT', 'Signed out');
+      currentUser = null;
+      localStorage.removeItem(USER_KEY);
+      document.getElementById('loginPin').value = '';
+      document.getElementById('loginScreen').classList.remove('hidden');
+    };
+
+    function applyUserUI() {
+      if (!currentUser) return;
+      document.getElementById('headerUserSub').textContent = `${currentUser.name} • APMC Hubballi`;
+      document.getElementById('navAdminBtn').style.display = currentUser.role === 'admin' ? 'flex' : 'none';
+      document.getElementById('currentPlaceDisplay').textContent = currentPlace;
+      document.getElementById('saveFarmerBtn').textContent = editingFarmerId
+        ? '✓ Update Farmer'
+        : `✓ Save & Stay in ${currentPlace}`;
+    }
+
+    // Navigation & Modals
+    window.switchTab = function(tab) {
+      haptic(10);
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      if (tab === 'reminders') renderReminders();
+      if (tab === 'directory') renderDirectory();
+      if (tab === 'history') renderHistory();
+      if (tab === 'admin') renderAdminPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openPlaceModal = function() {
+      renderPlacesModal();
+      document.getElementById('placeModal').classList.add('open');
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    function renderPlacesModal() {
+      const el = document.getElementById('placesModalList');
+      el.innerHTML = state.places.map(p => `
+        <button type="button" class="btn-secondary" style="text-align:left;display:flex;justify-content:space-between;align-items:center;${p===currentPlace?'background:var(--gold-light);border-color:var(--gold);':''}" onclick="selectPlace('${esc(p)}')">
+          <span>📍 ${esc(p)}</span>
+          ${p === currentPlace ? '<span class="badge badge-gold">Locked</span>' : ''}
+        </button>
+      `).join('');
+    }
+
+    window.selectPlace = async function(place) {
+      currentPlace = place;
+      localStorage.setItem(PLACE_KEY, place);
+      applyUserUI();
+      closeModal('placeModal');
+      await recordPlaceVisit(place);
+      await logAudit('PLACE_SWITCH', `Switched session lock to ${place}`);
+      renderHistory();
+      haptic(15);
+    };
+
+    window.addPlace = async function() {
+      const input = document.getElementById('newPlaceInput');
+      const name = input.value.trim();
+      if (!name) return;
+      const norm = name.toLowerCase();
+      if (!state.places.some(p => p.toLowerCase() === norm)) {
+        state.places.push(name);
+        await cloudSet('places', norm.replace(/[^a-z0-9]/g, '_'), { name, createdAt: new Date().toISOString() });
+      }
+      input.value = '';
+      await selectPlace(name);
+    };
+
+    // Form Mode
+    window.setFormMode = function(mode) {
+      document.getElementById('segFarmer').classList.toggle('active', mode === 'farmer');
+      document.getElementById('segDriver').classList.toggle('active', mode === 'driver');
+      document.getElementById('farmerFormCard').style.display = mode === 'farmer' ? 'block' : 'none';
+      document.getElementById('driverFormCard').style.display = mode === 'driver' ? 'block' : 'none';
+      haptic(10);
+    };
+
+    window.setQuickDate = function(offset) {
+      const val = addDaysIST(offset);
+      document.getElementById('arrivalDate').value = val;
+      document.querySelectorAll('.date-chip').forEach(c => {
+        c.classList.toggle('active', Number(c.dataset.offset) === offset);
+      });
+      haptic(8);
+    };
+
+    function populateDriverSelect() {
+      const sel = document.getElementById('driverSelect');
+      const active = state.drivers.filter(d => !d.deleted);
+      sel.innerHTML = `<option value="">Select driver / vehicle...</option>` +
+        active.map(d => `<option value="${esc(d.id)}">${esc(d.name)}${d.vehicle ? ' — ' + esc(d.vehicle) : ''}</option>`).join('');
+    }
+
+    // Referred By Search (Strictly Unlinked when Empty)
+    const refInput = document.getElementById('referredByInput');
+    const refDropdown = document.getElementById('refDropdown');
+
+    function updateRefBadge() {
+      const status = document.getElementById('refLinkStatus');
+      if (refInput.dataset.selectedId) {
+        status.textContent = 'Linked';
+        status.className = 'badge badge-green';
+      } else {
+        status.textContent = 'Unlinked';
+        status.className = 'badge badge-gold';
+      }
+    }
+
+    refInput.addEventListener('input', () => {
+      // Clearing or editing text clears any previously selected farmer ID
+      refInput.dataset.selectedId = '';
+      updateRefBadge();
+      const q = refInput.value.trim().toLowerCase();
+      if (!q) {
+        refDropdown.classList.remove('open');
+        return;
+      }
+      const matches = state.farmers.filter(f =>
+        !f.deleted &&
+        f.id !== editingFarmerId &&
+        (f.name.toLowerCase().includes(q) || String(f.phone || '').includes(q))
+      ).slice(0, 6);
+
+      if (!matches.length) {
+        refDropdown.classList.remove('open');
+        return;
+      }
+      refDropdown.innerHTML = matches.map(m => `
+        <div class="ref-item" onclick="pickReferrer('${esc(m.id)}','${esc(m.name)}')">
+          <div><strong>${esc(m.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(m.place)} • ${esc(m.phone)}</div></div>
+          <span class="badge badge-gold">Link</span>
+        </div>
+      `).join('');
+      refDropdown.classList.add('open');
+    });
+
+    refInput.addEventListener('blur', () => {
+      setTimeout(() => refDropdown.classList.remove('open'), 180);
+    });
+
+    window.pickReferrer = function(id, name) {
+      refInput.value = name;
+      refInput.dataset.selectedId = id;
+      refDropdown.classList.remove('open');
+      updateRefBadge();
+      haptic(10);
+    };
+
+    // Phone Input Counter & Live Duplicate Warning
+    const phoneInput = document.getElementById('farmerPhone');
+    phoneInput.addEventListener('input', () => {
+      const cleaned = cleanPhone(phoneInput.value);
+      document.getElementById('phoneCount').textContent = `${cleaned.length}/10`;
+      const warn = document.getElementById('dupWarn');
+      if (cleaned.length === 10) {
+        const existing = state.farmers.find(f => !f.deleted && f.id !== editingFarmerId && cleanPhone(f.phone) === cleaned);
+        if (existing) {
+          warn.textContent = `Already saved: ${existing.name} (${existing.place}). Saving will ask how to handle.`;
+          warn.classList.add('show');
+          return;
+        }
+      }
+      warn.classList.remove('show');
+    });
+
+    // Save Burst Toast
+    function showSaveToast(title, sub) {
+      document.getElementById('saveToastTitle').textContent = title;
+      document.getElementById('saveToastSub').textContent = sub;
+      const el = document.getElementById('saveToast');
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1400);
+    }
+
+    // Save Farmer (Unknown Farmer + Empty Referred By + Duplicate Resolution)
+    window.saveFarmer = async function() {
+      if (currentUser && !currentUser.perms.canAddEdit) {
+        return alert('Permission denied: Admin has restricted adding/editing.');
+      }
+      const phone = cleanPhone(document.getElementById('farmerPhone').value);
+      if (phone.length !== 10) {
+        haptic(40);
+        return alert('Please enter a valid 10-digit phone number.');
+      }
+
+      const rawName = document.getElementById('farmerName').value.trim();
+      const isUnknown = rawName.length === 0;
+      const name = isUnknown ? `Unknown Farmer (${currentPlace})` : rawName;
+      const altPhone = cleanPhone(document.getElementById('farmerAltPhone').value);
+      const referredById = (refInput.dataset.selectedId || '').trim() || null;
+      const driverId = document.getElementById('driverSelect').value || null;
+      const expectedDate = document.getElementById('arrivalDate').value || todayIST();
+      const waReminder = document.getElementById('waReminderToggle').checked;
+      const notes = document.getElementById('farmerNotes').value.trim();
+
+      const existingDup = state.farmers.find(f => !f.deleted && f.id !== editingFarmerId && cleanPhone(f.phone) === phone);
+      if (existingDup && !editingFarmerId) {
+        pendingDupData = { existing: existingDup, name, isUnknown, phone, altPhone, referredById, driverId, expectedDate, waReminder, notes };
+        document.getElementById('dupModalText').innerHTML =
+          `Number <strong>${esc(phone)}</strong> is already saved under <strong>${esc(existingDup.name)}</strong> (${esc(existingDup.place)}).<br><br>New entry: <strong>${esc(name)}</strong>`;
+        document.getElementById('dupModal').classList.add('open');
+        return;
+      }
+
+      await commitFarmerSave({
+        id: editingFarmerId || uid('f'),
+        name,
+        needsName: isUnknown,
+        phone,
+        altPhone: altPhone || '',
+        place: editingFarmerId ? ((state.farmers.find(f => f.id === editingFarmerId) || {}).place || currentPlace) : currentPlace,
+        referredById,
+        driverId,
+        expectedDate,
+        waReminder,
+        notes,
+        visitDate: todayIST(),
+        createdBy: currentUser ? currentUser.id : 'pranav',
+        updatedAt: new Date().toISOString(),
+        deleted: false
+      });
+    };
+
+    window.resolveDup = async function(mode) {
+      if (!pendingDupData) return;
+      const { existing, name, isUnknown, altPhone, referredById, driverId, expectedDate, waReminder, notes } = pendingDupData;
+      let finalName = existing.name;
+      let needsName = existing.needsName;
+
+      if (mode === 'replace') {
+        finalName = name;
+        needsName = isUnknown;
+      } else if (mode === 'both') {
+        finalName = `${existing.name} / ${name}`;
+        needsName = false;
+      }
+
+      const merged = {
+        ...existing,
+        name: finalName,
+        needsName,
+        altPhone: altPhone || existing.altPhone || '',
+        referredById: referredById || existing.referredById || null,
+        driverId: driverId || existing.driverId || null,
+        expectedDate: expectedDate || existing.expectedDate,
+        waReminder,
+        notes: [existing.notes, notes].filter(Boolean).join(' | '),
+        updatedAt: new Date().toISOString()
+      };
+      closeModal('dupModal');
+      pendingDupData = null;
+      await commitFarmerSave(merged);
+    };
+
+    async function commitFarmerSave(docData) {
+      const idx = state.farmers.findIndex(f => f.id === docData.id);
+      if (idx >= 0) state.farmers[idx] = docData;
+      else state.farmers.unshift(docData);
+
+      await cloudSet('farmers', docData.id, docData);
+      await logAudit(editingFarmerId ? 'EDIT_FARMER' : 'ADD_FARMER', `${docData.name} (${docData.phone}) — ${docData.place}`);
+      await recordPlaceVisit(docData.place);
+
+      haptic(25);
+      showSaveToast(editingFarmerId ? 'Farmer Updated!' : 'Saved Successfully!', `${docData.name} • ${docData.place}`);
+      resetFarmerForm();
+      refreshAllViews();
+    }
+
+    window.resetFarmerForm = function() {
+      editingFarmerId = null;
+      document.getElementById('farmerFormTitle').textContent = 'New Farmer Entry';
+      document.getElementById('farmerName').value = '';
+      document.getElementById('farmerPhone').value = '';
+      document.getElementById('farmerAltPhone').value = '';
+      document.getElementById('phoneCount').textContent = '0/10';
+      document.getElementById('dupWarn').classList.remove('show');
+      refInput.value = '';
+      refInput.dataset.selectedId = '';
+      updateRefBadge();
+      document.getElementById('driverSelect').value = '';
+      setQuickDate(0);
+      document.getElementById('waReminderToggle').checked = true;
+      document.getElementById('farmerNotes').value = '';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('saveFarmerBtn').textContent = `✓ Save & Stay in ${currentPlace}`;
+    };
+
+    window.openCompleteName = function(farmerId) {
+      const f = state.farmers.find(x => x.id === farmerId);
+      if (!f) return;
+      editingFarmerId = f.id;
+      setFormMode('farmer');
+      switchTab('quick-add');
+      document.getElementById('farmerFormTitle').textContent = 'Complete / Edit Farmer';
+      const nameEl = document.getElementById('farmerName');
+      nameEl.value = f.needsName ? '' : f.name;
+      document.getElementById('farmerPhone').value = f.phone;
+      document.getElementById('phoneCount').textContent = `${cleanPhone(f.phone).length}/10`;
+      document.getElementById('farmerAltPhone').value = f.altPhone || '';
+      const ref = f.referredById ? state.farmers.find(x => x.id === f.referredById) : null;
+      refInput.value = ref ? ref.name : '';
+      refInput.dataset.selectedId = ref ? ref.id : '';
+      updateRefBadge();
+      document.getElementById('driverSelect').value = f.driverId || '';
+      document.getElementById('arrivalDate').value = f.expectedDate || todayIST();
+      document.getElementById('waReminderToggle').checked = f.waReminder !== false;
+      document.getElementById('farmerNotes').value = f.notes || '';
+      document.getElementById('cancelEditBtn').style.display = 'block';
+      document.getElementById('saveFarmerBtn').textContent = '✓ Update Farmer';
+      setTimeout(() => { nameEl.focus(); nameEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 180);
+    };
+
+    // Save Driver
+    window.saveDriver = async function() {
+      if (currentUser && !currentUser.perms.canAddEdit) {
+        return alert('Permission denied: Admin has restricted adding/editing.');
+      }
+      const name = document.getElementById('driverName').value.trim();
+      const phone = cleanPhone(document.getElementById('driverPhone').value);
+      if (!name || phone.length !== 10) return alert('Enter driver name and 10-digit phone number.');
+
+      const driverDoc = {
+        id: uid('d'),
+        name,
+        phone,
+        vehicle: document.getElementById('driverVehicle').value.trim().toUpperCase(),
+        place: currentPlace,
+        notes: document.getElementById('driverNotes').value.trim(),
+        visitDate: todayIST(),
+        createdBy: currentUser ? currentUser.id : 'pranav',
+        updatedAt: new Date().toISOString(),
+        deleted: false
+      };
+      state.drivers.unshift(driverDoc);
+      await cloudSet('drivers', driverDoc.id, driverDoc);
+      await logAudit('ADD_DRIVER', `${driverDoc.name} (${driverDoc.phone}) — ${driverDoc.place}`);
+      document.getElementById('driverName').value = '';
+      document.getElementById('driverPhone').value = '';
+      document.getElementById('driverVehicle').value = '';
+      document.getElementById('driverNotes').value = '';
+      populateDriverSelect();
+      haptic(25);
+      showSaveToast('Driver Saved!', `${driverDoc.name} • ${driverDoc.place}`);
+      refreshAllViews();
+    };
+
+    // Contact Import / Copy / Paste / vCard
+    window.importFromContacts = async function(target) {
+      if (!('contacts' in navigator && 'ContactsManager' in window)) {
+        return alert('Direct Contact Picker is supported on Chrome for Android. On iPhone Safari, tap Paste after copying from Contacts.');
+      }
+      try {
+        const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        if (!picked || !picked.length) return;
+        const c = picked[0];
+        const nm = (c.name && c.name[0]) || '';
+        const ph = cleanPhone((c.tel && c.tel[0]) || '');
+        if (target === 'farmer') {
+          if (nm) document.getElementById('farmerName').value = nm;
+          if (ph) {
+            document.getElementById('farmerPhone').value = ph;
+            document.getElementById('farmerPhone').dispatchEvent(new Event('input'));
+          }
+        } else {
+          if (nm) document.getElementById('driverName').value = nm;
+          if (ph) document.getElementById('driverPhone').value = ph;
+        }
+        haptic(20);
+      } catch {}
+    };
+
+    window.pasteInto = async function(id, isPhone = false) {
+      try {
+        const txt = await navigator.clipboard.readText();
+        const el = document.getElementById(id);
+        el.value = isPhone ? cleanPhone(txt) : txt.trim();
+        el.dispatchEvent(new Event('input'));
+        haptic(10);
+      } catch {
+        alert('Use long-press → Paste inside the box.');
+      }
+    };
+
+    window.copyFrom = async function(id) {
+      try {
+        await navigator.clipboard.writeText(document.getElementById(id).value);
+        haptic(10);
+      } catch {}
+    };
+
+    window.saveToContactsVcf = function(name, phone, village, notes = '') {
+      const clean = cleanPhone(phone);
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${name} (${village})`,
+        `TEL;TYPE=CELL:+91${clean}`,
+        `NOTE:${notes || 'APMC Hubballi FieldSync Contact'}`,
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([vcf], { type: 'text/vcard' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${name.replace(/[^a-z0-9]/gi, '_')}.vcf`;
+      a.click();
+      logAudit('SAVE_VCARD', `Exported vCard for ${name} (${clean})`);
+    };
+
+    window.openWhatsAppChat = function(name, phone, village, notes = '') {
+      const clean = cleanPhone(phone);
+      if (clean.length !== 10) return alert('Invalid 10-digit number.');
+      const msg = `Namaste ${name},\nFrom: Shri Gurushiddeshwar Trading Co. (APMC Hubballi)\nVillage: ${village}` +
+        (notes ? `\nDetails: ${notes}` : '');
+      logAudit('WHATSAPP_OPEN', `Opened WhatsApp for ${name} (${clean})`);
+      window.open(`https://wa.me/91${clean}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    window.downloadIcsReminder = function(name, phone, village, dateStr, notes = '') {
+      const dt = (dateStr || todayIST()).replace(/-/g, '');
+      const clean = cleanPhone(phone);
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `DTSTART:${dt}T080000`,
+        `DTEND:${dt}T083000`,
+        `SUMMARY:FieldSync: ${name} (${village})`,
+        `DESCRIPTION:Phone: +91${clean}\\nWhatsApp: https://wa.me/91${clean}\\n${notes}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\n');
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `reminder_${dt}.ics`;
+      a.click();
+    };
+
+    // Reminders
+    window.setRemFilter = function(f, btn) {
+      remFilter = f;
+      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderReminders();
+    };
+
+    function renderReminders() {
+      const today = todayIST();
+      const tomorrow = addDaysIST(1);
+      const list = state.farmers.filter(f => {
+        if (f.deleted || f.waReminder === false) return false;
+        if (remFilter === 'today') return f.expectedDate === today;
+        if (remFilter === 'overdue') return f.expectedDate < today;
+        if (remFilter === 'tomorrow') return f.expectedDate === tomorrow;
+        return f.expectedDate >= today;
+      });
+      const el = document.getElementById('remindersList');
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state">No reminders in this filter.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(f => `
+        <div class="rec-card">
+          <div class="rec-head">
+            <div>
+              <div class="rec-name">${esc(f.name)}</div>
+              <div class="rec-meta">📍 ${esc(f.place)} • 📅 ${esc(f.expectedDate)} • 📞 ${esc(f.phone)}</div>
+            </div>
+            ${f.needsName ? '<span class="badge badge-amber">Pending Name</span>' : ''}
+          </div>
+          ${f.notes ? `<div class="rec-meta" style="margin-top:4px;">${esc(f.notes)}</div>` : ''}
+          <div class="rec-actions">
+            <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">WhatsApp</button>
+            <a class="btn-secondary" style="text-decoration:none;" href="tel:+91${esc(f.phone)}">Call</a>
+            <button type="button" class="btn-secondary" onclick="downloadIcsReminder('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.expectedDate)}','${esc(f.notes)}')">Calendar Alert</button>
+            ${f.needsName ? `<button type="button" class="btn-change" onclick="openCompleteName('${esc(f.id)}')">Complete Name</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Directory
+    window.setDirFilter = function(f, btn) {
+      dirFilter = f;
+      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderDirectory();
+    };
+
+    function renderDirectory() {
+      const q = (document.getElementById('dirSearch').value || '').trim().toLowerCase();
+      const el = document.getElementById('directoryList');
+
+      if (dirFilter === 'drivers') {
+        const drs = state.drivers.filter(d => !d.deleted && (!q || d.name.toLowerCase().includes(q) || String(d.phone).includes(q) || String(d.vehicle||'').toLowerCase().includes(q)));
+        if (!drs.length) { el.innerHTML = `<div class="empty-state">No drivers found.</div>`; return; }
+        el.innerHTML = drs.map(d => {
+          const linkedFarmers = state.farmers.filter(f => !f.deleted && f.driverId === d.id);
+          return `
+            <div class="rec-card">
+              <div class="rec-head">
+                <div>
+                  <div class="rec-name">🚚 ${esc(d.name)}</div>
+                  <div class="rec-meta">${esc(d.vehicle || 'No vehicle')} • 📍 ${esc(d.place)} • 📞 ${esc(d.phone)}</div>
+                </div>
+                <span class="badge badge-navy">${linkedFarmers.length} farmers</span>
+              </div>
+              ${linkedFarmers.length ? `<div class="rec-meta" style="margin-top:4px;">Hauling for: ${linkedFarmers.map(f=>esc(f.name)).join(', ')}</div>` : ''}
+              <div class="rec-actions">
+                <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(d.name)}','${esc(d.phone)}','${esc(d.place)}','${esc(d.vehicle)}')">WhatsApp</button>
+                <a class="btn-secondary" style="text-decoration:none;" href="tel:+91${esc(d.phone)}">Call</a>
+                <button type="button" class="btn-secondary" onclick="saveToContactsVcf('${esc(d.name)}','${esc(d.phone)}','${esc(d.place)}','Driver ${esc(d.vehicle)}')">Save Contact</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      const list = state.farmers.filter(f => {
+        if (f.deleted) return false;
+        if (dirFilter === 'pending' && !f.needsName) return false;
+        if (dirFilter === 'place' && f.place !== currentPlace) return false;
+        if (!q) return true;
+        return f.name.toLowerCase().includes(q) || String(f.phone).includes(q) || f.place.toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state">No farmers match this filter.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(f => {
+        const ref = f.referredById ? state.farmers.find(x => !x.deleted && x.id === f.referredById) : null;
+        return `
+          <div class="rec-card">
+            <div class="rec-head">
+              <div>
+                <div class="rec-name">${esc(f.name)}</div>
+                <div class="rec-meta">📍 ${esc(f.place)} • 📞 ${esc(f.phone)}</div>
+              </div>
+              ${f.needsName ? '<span class="badge badge-amber">Pending Name</span>' : ''}
+            </div>
+            ${ref ? `<div style="margin-top:4px;"><span class="badge badge-gold">Referred by: ${esc(ref.name)}</span></div>` : ''}
+            <div class="rec-actions">
+              <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">WhatsApp</button>
+              <a class="btn-secondary" style="text-decoration:none;" href="tel:+91${esc(f.phone)}">Call</a>
+              <button type="button" class="btn-secondary" onclick="openProfile('${esc(f.id)}')">View</button>
+              ${f.needsName ? `<button type="button" class="btn-change" onclick="openCompleteName('${esc(f.id)}')">Complete Name</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openProfile = async function(id) {
+      const f = state.farmers.find(x => x.id === id);
+      if (!f) return;
+      await logAudit('VIEW_FARMER', `Opened profile: ${f.name} (${f.phone})`);
+      const ref = f.referredById ? state.farmers.find(x => !x.deleted && x.id === f.referredById) : null;
+      const made = state.farmers.filter(x => !x.deleted && x.referredById && x.referredById === f.id);
+      const drv = f.driverId ? state.drivers.find(d => d.id === f.driverId) : null;
+
+      document.getElementById('profileTitle').textContent = f.name;
+      document.getElementById('profileBody').innerHTML = `
+        <div class="rec-meta" style="margin-bottom:12px;">
+          <div><strong>Phone:</strong> +91 ${esc(f.phone)}</div>
+          ${f.altPhone ? `<div><strong>Alt Phone:</strong> +91 ${esc(f.altPhone)}</div>` : ''}
+          <div><strong>Village:</strong> ${esc(f.place)}</div>
+          <div><strong>Expected Arrival:</strong> ${esc(f.expectedDate)}</div>
+          ${drv ? `<div><strong>Driver:</strong> ${esc(drv.name)} (${esc(drv.vehicle || drv.phone)})</div>` : ''}
+          ${ref ? `<div><strong>Referred By:</strong> ${esc(ref.name)}</div>` : ''}
+          ${made.length ? `<div><strong>Farmers Referred (${made.length}):</strong> ${made.map(m => esc(m.name)).join(', ')}</div>` : ''}
+          ${f.notes ? `<div style="margin-top:6px;"><strong>Notes:</strong> ${esc(f.notes)}</div>` : ''}
+        </div>
+        <div class="rec-actions">
+          <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">Open WhatsApp</button>
+          <button type="button" class="btn-secondary" onclick="saveToContactsVcf('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">Save to Contacts</button>
+          <button type="button" class="btn-change" onclick="closeModal('profileModal');openCompleteName('${esc(f.id)}')">Edit</button>
+          ${(currentUser && currentUser.perms.canDelete) ? `<button type="button" class="btn-danger" onclick="softDeleteFarmer('${esc(f.id)}')">Delete</button>` : ''}
+        </div>
+      `;
+      document.getElementById('profileModal').classList.add('open');
+    };
+
+    window.softDeleteFarmer = async function(id) {
+      if (!confirm('Move this farmer to trash?')) return;
+      const f = state.farmers.find(x => x.id === id);
+      if (!f) return;
+      f.deleted = true;
+      f.updatedAt = new Date().toISOString();
+      await cloudSet('farmers', f.id, f);
+      await logAudit('DELETE_FARMER', `Soft deleted ${f.name} (${f.phone})`);
+      closeModal('profileModal');
+      refreshAllViews();
+    };
+
+    // History
+    function renderHistory() {
+      const dateInput = document.getElementById('historyDate');
+      if (!dateInput.value) dateInput.value = todayIST();
+      const selDate = dateInput.value;
+
+      const dayLogs = state.visitLogs.filter(v => v.date === selDate);
+      const uniquePlaces = new Set();
+      dayLogs.forEach(l => (l.stops || []).forEach(s => uniquePlaces.add(s.place)));
+
+      const dayFarmers = state.farmers.filter(f => !f.deleted && f.visitDate === selDate);
+      const dayDrivers = state.drivers.filter(d => !d.deleted && d.visitDate === selDate);
+
+      document.getElementById('histPlacesCount').textContent = uniquePlaces.size;
+      document.getElementById('histFarmersCount').textContent = dayFarmers.length;
+      document.getElementById('histDriversCount').textContent = dayDrivers.length;
+
+      const el = document.getElementById('historyRoutes');
+      if (!dayLogs.length) {
+        el.innerHTML = `<div class="empty-state">No visits logged for ${esc(selDate)}.</div>`;
+        return;
+      }
+      el.innerHTML = dayLogs.map(l => {
+        const count = dayFarmers.filter(f => f.createdBy === l.userId).length;
+        const route = (l.stops || []).map(s => `${esc(s.place)} (${formatTimeIST(s.time)})`).join(' → ');
+        return `
+          <div class="rec-card">
+            <div class="rec-head">
+              <div class="rec-name">👤 ${esc(l.userName)}</div>
+              <span class="badge badge-gold">${count} farmers</span>
+            </div>
+            <div class="rec-meta">Route: ${route || '—'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Admin Panel (ONLY for pranav)
+    function renderAdminPanel() {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      const uEl = document.getElementById('adminUsersList');
+      uEl.innerHTML = Object.values(state.users).map(u => `
+        <div class="rec-card" style="box-shadow:none;background:#F8F6F1;">
+          <div class="rec-head">
+            <div>
+              <div class="rec-name">${esc(u.name)} <span style="font-size:12px;color:var(--muted);">(@${esc(u.id)})</span></div>
+              <div class="rec-meta">Role: ${esc(u.role.toUpperCase())} • PIN: ${esc(u.pin)}</div>
+            </div>
+            ${u.id !== 'pranav' ? `
+              <button type="button" class="mini-chip-btn" onclick="toggleUserEnabled('${esc(u.id)}')">${u.enabled ? 'Disable' : 'Enable'}</button>
+            ` : '<span class="badge badge-gold">Master</span>'}
+          </div>
+          ${u.id !== 'pranav' ? `
+            <div class="perm-row">
+              <span>Add / Edit Entries</span>
+              <input type="checkbox" ${u.perms.canAddEdit?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canAddEdit',this.checked)" />
+            </div>
+            <div class="perm-row">
+              <span>Delete Records</span>
+              <input type="checkbox" ${u.perms.canDelete?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canDelete',this.checked)" />
+            </div>
+            <div class="perm-row">
+              <span>Export / Download CSV</span>
+              <input type="checkbox" ${u.perms.canExport?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canExport',this.checked)" />
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      const aEl = document.getElementById('adminAuditList');
+      if (!state.auditLogs.length) {
+        aEl.innerHTML = `<div class="empty-state">No activity yet.</div>`;
+        return;
+      }
+      aEl.innerHTML = state.auditLogs.slice(0, 80).map(a => `
+        <div class="audit-item">
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <strong>${esc(a.userName)} • ${esc(a.action)}</strong>
+            <span style="font-size:11px;color:var(--muted);">${formatTimeIST(a.ts)}</span>
+          </div>
+          <div style="color:var(--muted);font-size:12px;">${esc(a.details)}</div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleUserEnabled = async function(id) {
+      const u = state.users[id];
+      if (!u) return;
+      u.enabled = !u.enabled;
+      await cloudSet('app_users', id, u);
+      await logAudit('ADMIN_USER_TOGGLE', `${u.name} set to ${u.enabled ? 'Enabled' : 'Disabled'}`);
+      renderAdminPanel();
+    };
+
+    window.updateUserPerm = async function(id, perm, val) {
+      const u = state.users[id];
+      if (!u) return;
+      u.perms[perm] = val;
+      await cloudSet('app_users', id, u);
+      await logAudit('ADMIN_PERM', `${u.name}: ${perm} = ${val}`);
+    };
+
+    // Export CSV (PIN Protected)
+    window.openExportModal = function() {
+      if (currentUser && !currentUser.perms.canExport) {
+        return alert('Permission denied: Only Admin or authorized staff can export data.');
+      }
+      const sel = document.getElementById('expPlace');
+      sel.innerHTML = `<option value="ALL">All Villages</option>` +
+        state.places.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+      document.getElementById('expFrom').value = addDaysIST(-30);
+      document.getElementById('expTo').value = todayIST();
+      document.getElementById('expPin').value = '';
+      document.getElementById('exportModal').classList.add('open');
+    };
+
+    window.executeCsvExport = async function() {
+      const pin = document.getElementById('expPin').value.trim();
+      if (pin !== (state.users.pranav.pin || '1234')) {
+        haptic(40);
+        return alert('Incorrect Admin Download PIN.');
+      }
+      const place = document.getElementById('expPlace').value;
+      const from = document.getElementById('expFrom').value;
+      const to = document.getElementById('expTo').value;
+
+      const rows = state.farmers.filter(f => {
+        if (f.deleted) return false;
+        if (place !== 'ALL' && f.place !== place) return false;
+        if (from && f.visitDate < from) return false;
+        if (to && f.visitDate > to) return false;
+        return true;
+      });
+
+      const header = ['Name','Phone','Alt Phone','Village','Referred By','Driver','Expected Date','Visit Date','Notes','Added By'];
+      const csvRows = [header.join(',')];
+      rows.forEach(f => {
+        const ref = f.referredById ? state.farmers.find(x => x.id === f.referredById) : null;
+        const drv = f.driverId ? state.drivers.find(d => d.id === f.driverId) : null;
+        csvRows.push([
+          f.name, f.phone, f.altPhone || '', f.place,
+          ref ? ref.name : '', drv ? drv.name : '',
+          f.expectedDate || '', f.visitDate || '', f.notes || '', f.createdBy || ''
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      });
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `fieldsync_${place}_${todayIST()}.csv`;
+      a.click();
+      await logAudit('EXPORT_CSV', `Exported ${rows.length} rows (${place}, ${from} to ${to})`);
+      closeModal('exportModal');
+    };
+
+    function refreshAllViews() {
+      populateDriverSelect();
+      renderReminders();
+      renderDirectory();
+      renderHistory();
+      renderAdminPanel();
+    }
+
+    // Keyboard Flow & Auto-Hide Bottom Nav
+    const formOrder = ['farmerName','farmerPhone','farmerAltPhone','referredByInput','driverSelect','arrivalDate','farmerNotes'];
+    formOrder.forEach((id, idx) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('focus', () => {
+        document.body.classList.add('keyboard-open');
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 180);
+      });
+      el.addEventListener('blur', () => {
+        setTimeout(() => {
+          const active = document.activeElement;
+          if (!active || !['INPUT','TEXTAREA','SELECT'].includes(active.tagName)) {
+            document.body.classList.remove('keyboard-open');
+          }
+        }, 120);
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          const next = document.getElementById(formOrder[idx + 1]);
+          if (next) next.focus();
+          else el.blur();
+        }
+      });
+    });
+
+    // Boot
+    (function boot() {
+      setQuickDate(0);
+      document.getElementById('historyDate').value = todayIST();
+      loadLocalCache();
+      const savedUserId = localStorage.getItem(USER_KEY);
+      if (savedUserId && state.users[savedUserId] && state.users[savedUserId].enabled) {
+        currentUser = state.users[savedUserId];
+        document.getElementById('loginScreen').classList.add('hidden');
+        applyUserUI();
+      }
+      refreshAllViews();
+      initFirebase();
+    })();
+  </script>
+</body>
+</html>
