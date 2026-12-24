@@ -12,24 +12,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0A1120;
-      --navy-soft: #141E33;
-      --cream: #F9F7F2;
+      --navy: #0B1220;
+      --navy-2: #141E33;
+      --cream: #F6F4EE;
       --card: #FFFFFF;
+      --surface: #F8F6F2;
       --gold: #C69C3A;
-      --gold-light: #FBF4E2;
-      --gold-border: #E8D298;
+      --gold-dark: #9B7722;
+      --gold-light: #FCF6E6;
+      --gold-border: #EAD6A4;
       --text: #0F172A;
       --muted: #64748B;
-      --border: #E5E0D5;
+      --border: #E6E1D6;
       --green: #16A34A;
       --green-bg: #DCFCE7;
       --amber: #D97706;
       --amber-bg: #FEF3C7;
       --red: #DC2626;
       --red-bg: #FEE2E2;
-      --shadow: 0 4px 20px rgba(10, 17, 32, 0.06);
-      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(11, 18, 32, 0.04);
+      --radius: 18px;
     }
 
     * {
@@ -50,7 +52,7 @@
       overscroll-behavior-y: none;
     }
 
-    /* Prevent iOS zoom on focus & double tap */
+    /* Prevent iOS zoom on focus & double-tap */
     input, select, textarea, button {
       font-family: inherit;
       font-size: 16px !important;
@@ -74,50 +76,44 @@
       -webkit-appearance: none;
       appearance: none;
       text-align: center;
-      background: #F8F6F1;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 10px;
       color: var(--text);
       font-weight: 600;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    /* App Shell */
     #appShell {
       max-width: 520px;
       margin: 0 auto;
       min-height: 100dvh;
       background: var(--cream);
       position: relative;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
 
     @media (min-width: 560px) {
-      body {
-        background: #E9E4D8;
-        padding: 18px 0;
-      }
+      body { background: #E7E2D6; padding: 18px 0; }
       #appShell {
         min-height: calc(100dvh - 36px);
         border-radius: 28px;
         overflow: hidden;
-        box-shadow: 0 24px 60px rgba(10, 17, 32, 0.18);
+        box-shadow: 0 24px 60px rgba(11, 18, 32, 0.16);
       }
     }
 
-    /* Sticky Top Header */
+    /* Sticky Header */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--navy);
+      background: linear-gradient(180deg, #0B1220 0%, #101A2E 100%);
       color: #FFFFFF;
-      padding: max(12px, env(safe-area-inset-top)) 16px 14px;
-      box-shadow: 0 6px 24px rgba(10, 17, 32, 0.22);
+      padding: max(12px, env(safe-area-inset-top)) 16px 13px;
+      box-shadow: 0 6px 24px rgba(11, 18, 32, 0.2);
     }
 
     .header-top {
@@ -125,764 +121,205 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), #E4BE63);
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #D9AF4A, #B98E2E);
+      color: var(--navy); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; flex-shrink: 0;
     }
+    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: #CBD5E1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: #CBD5E1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-      font-weight: 600;
-      color: #E2E8F0;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+      font-size: 11px; font-weight: 600; color: #E2E8F0;
     }
-
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #FACC15;
-    }
-
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #FACC15; }
     .sync-dot.synced { background: #22C55E; }
     .sync-dot.offline { background: #F59E0B; }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.06);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
+      color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0;
     }
 
-    /* Session Lock Bar */
     .session-bar {
-      background: var(--gold-light);
-      color: var(--navy);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: linear-gradient(135deg, #FDF8EA 0%, #F7ECCD 100%);
+      color: var(--navy); border: 1px solid var(--gold-border);
+      border-radius: 14px; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .session-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .session-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .session-pin {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--navy);
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 9px;
+      background: var(--navy); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
-    .session-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #8A691B;
-    }
-
-    .session-place {
-      font-size: 15px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .session-label { font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-dark); }
+    .session-place { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .btn-change {
-      background: var(--navy);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px !important;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: var(--navy); color: #FFFFFF; border: none; border-radius: 10px;
+      padding: 7px 12px; font-size: 13px !important; font-weight: 600; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Main Content */
-    .view {
-      display: none;
-      padding: 14px 14px 20px;
-      animation: fadeIn 0.2s ease;
-    }
+    /* Views */
+    .view { display: none; padding: 14px 14px 18px; animation: fadeSlide 0.16s ease; }
+    .view.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .view.active {
-      display: block;
+    /* Search Bar with Right Clear X */
+    .search-box { position: relative; display: flex; align-items: center; margin-bottom: 11px; }
+    .search-icon { position: absolute; left: 13px; color: var(--muted); pointer-events: none; display: flex; }
+    .search-input {
+      width: 100%; background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 42px 12px 40px; color: var(--text);
+      outline: none; box-shadow: var(--shadow-sm);
     }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198, 156, 58, 0.16); }
+    .search-clear {
+      display: none; position: absolute; right: 10px; width: 26px; height: 26px;
+      border-radius: 50%; border: none; background: #ECE7DC; color: var(--navy);
+      font-size: 14px !important; font-weight: 800; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; line-height: 1;
     }
+    .search-clear.visible { display: flex; }
 
     /* Segmented Toggle */
-    .seg-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #ECE7DA;
-      padding: 4px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-      gap: 4px;
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 10px 8px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px !important;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .seg-btn.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(10, 17, 32, 0.16);
-    }
+    .seg-toggle { display: grid; grid-template-columns: 1fr 1fr; background: #EAE4D7; padding: 4px; border-radius: 14px; margin-bottom: 13px; gap: 4px; }
+    .seg-btn { border: none; background: transparent; color: var(--muted); padding: 9px 8px; border-radius: 10px; font-weight: 700; font-size: 14px !important; cursor: pointer; }
+    .seg-btn.active { background: var(--navy); color: #FFFFFF; box-shadow: 0 3px 10px rgba(11,18,32,0.16); }
 
     /* Cards & Forms */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-      min-width: 0;
-    }
-
-    .field:last-child {
-      margin-bottom: 0;
-    }
-
-    .field-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .field-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .field-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-chip-btn {
-      background: var(--gold-light);
-      color: #7A5C12;
-      border: 1px solid var(--gold-border);
-      border-radius: 8px;
-      padding: 3px 8px;
-      font-size: 11px !important;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+    .field { margin-bottom: 13px; min-width: 0; }
+    .field:last-child { margin-bottom: 0; }
+    .field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .field-label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .field-actions { display: flex; align-items: center; gap: 5px; }
+    .mini-chip-btn { background: var(--gold-light); color: var(--gold-dark); border: 1px solid var(--gold-border); border-radius: 8px; padding: 4px 8px; font-size: 11px !important; font-weight: 700; cursor: pointer; }
 
     .input, .select, .textarea {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      background: #F8F6F1;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 13px;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      width: 100%; max-width: 100%; min-width: 0;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 13px; color: var(--text); outline: none;
     }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(198,156,58,0.16); }
+    .textarea { min-height: 74px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 9px; }
+    .date-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 10px; padding: 8px 6px; font-size: 13px !important; font-weight: 600; cursor: pointer; }
+    .date-chip.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
 
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--gold);
-      background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(198, 156, 58, 0.18);
-    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #CBD5E1; border-radius: 999px; transition: 0.2s; }
+    .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #FFFFFF; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background: var(--green); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
 
-    .textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
+    .btn-primary { width: 100%; background: linear-gradient(135deg, #0B1220 0%, #192640 100%); color: #FFFFFF; border: none; border-radius: 14px; padding: 14px 16px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(11,18,32,0.18); }
+    .btn-secondary { background: #F2EEE5; color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; font-size: 13px !important; font-weight: 600; cursor: pointer; }
+    .btn-wa { background: var(--green); color: #FFFFFF; border: none; border-radius: 11px; padding: 9px 12px; font-size: 13px !important; font-weight: 700; cursor: pointer; }
+    .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; border-radius: 11px; padding: 9px 12px; font-size: 13px !important; font-weight: 700; cursor: pointer; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .chip-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .date-chip {
-      border: 1px solid var(--border);
-      background: #F8F6F1;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 6px;
-      font-size: 13px !important;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .date-chip.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #FFFFFF;
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #F8F6F1;
-      border: 1px solid var(--border);
-    }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 46px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background: #CBD5E1;
-      border-radius: 999px;
-      transition: 0.2s;
-    }
-
-    .slider:before {
-      content: "";
-      position: absolute;
-      height: 20px;
-      width: 20px;
-      left: 3px;
-      bottom: 3px;
-      background: #FFFFFF;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-
-    .switch input:checked + .slider {
-      background: var(--green);
-    }
-
-    .switch input:checked + .slider:before {
-      transform: translateX(20px);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--navy);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(10, 17, 32, 0.18);
-      transition: transform 0.1s ease;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.985);
-    }
-
-    .btn-secondary {
-      background: #F3EFE6;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px !important;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-wa {
-      background: var(--green);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px !important;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-danger {
-      background: var(--red-bg);
-      color: var(--red);
-      border: 1px solid #FECACA;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px !important;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Autocomplete dropdown */
-    .ref-wrap {
-      position: relative;
-    }
-
-    .ref-dropdown {
-      display: none;
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(100% + 4px);
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(10, 17, 32, 0.14);
-      max-height: 190px;
-      overflow-y: auto;
-      z-index: 30;
-    }
-
-    .ref-dropdown.open {
-      display: block;
-    }
-
-    .ref-item {
-      padding: 10px 12px;
-      border-bottom: 1px solid #F1ECE2;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-
+    /* Autocomplete */
+    .ref-wrap { position: relative; }
+    .ref-dropdown { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 30px rgba(11,18,32,0.14); max-height: 190px; overflow-y: auto; z-index: 30; }
+    .ref-dropdown.open { display: block; }
+    .ref-item { padding: 10px 12px; border-bottom: 1px solid #F1ECE2; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
     .ref-item:last-child { border-bottom: none; }
-    .ref-item:active { background: var(--gold-light); }
 
-    /* Filter Pills */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
+    /* Filter Pills & Sort */
+    .filter-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .filter-row::-webkit-scrollbar { display: none; }
+    .pill { white-space: nowrap; border: 1px solid var(--border); background: #FFFFFF; color: var(--muted); border-radius: 999px; padding: 7px 13px; font-size: 12.5px !important; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+    .pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
 
-    .pill {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px !important;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .custom-date-panel { display: none; background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 11px; }
+    .custom-date-panel.open { display: block; }
 
-    .pill.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-color: var(--navy);
-    }
+    .results-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; padding: 0 2px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .sort-select { width: auto; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 5px 10px; font-size: 12px !important; font-weight: 600; color: var(--navy); }
 
     /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .badge-gold { background: var(--gold-light); color: #8A691B; border: 1px solid var(--gold-border); }
+    .badge { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .badge-gold { background: var(--gold-light); color: var(--gold-dark); border: 1px solid var(--gold-border); }
     .badge-amber { background: var(--amber-bg); color: #92400E; }
     .badge-green { background: var(--green-bg); color: #166534; }
     .badge-red { background: var(--red-bg); color: #991B1B; }
     .badge-navy { background: #E2E8F0; color: var(--navy); }
 
-    /* Record Cards */
-    .rec-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-    }
-
-    .rec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .rec-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .rec-meta {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .rec-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
+    /* Compact Cards (Tap to open popup) */
+    .list-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; margin-bottom: 9px; box-shadow: var(--shadow-sm); cursor: pointer; }
+    .list-card:active { transform: scale(0.992); border-color: var(--gold); }
+    .list-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .list-card-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--gold-light); color: var(--gold-dark); border: 1px solid var(--gold-border); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+    .avatar.pending { background: var(--amber-bg); color: #92400E; border-color: #FCD34D; }
+    .avatar.driver { background: #E2E8F0; color: var(--navy); border-color: #CBD5E1; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-actions-compact { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .quick-icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--navy); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; font-size: 15px !important; }
+    .quick-icon-btn.wa { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    .list-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed #ECE7DA; font-size: 11.5px; color: var(--muted); }
 
     /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 2px; }
 
-    .stat-box {
-      background: #F8F6F1;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
+    /* Bottom Nav */
+    .bottom-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 520px; background: var(--navy); color: #94A3B8; display: flex; justify-content: space-around; padding: 8px 6px max(10px, env(safe-area-inset-bottom)); z-index: 45; box-shadow: 0 -6px 24px rgba(11,18,32,0.22); }
+    @media (min-width: 560px) { .bottom-nav { bottom: 18px; border-radius: 0 0 28px 28px; } }
+    body.keyboard-open .bottom-nav { display: none !important; }
+    .nav-btn { flex: 1; border: none; background: transparent; color: #94A3B8; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px !important; font-weight: 600; padding: 4px 2px; cursor: pointer; }
+    .nav-btn.active { color: var(--gold); }
+    .nav-btn svg { width: 21px; height: 21px; }
 
-    .stat-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-    }
+    /* Modals & Sheets (Properly outside saveToast, hidden when closed) */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(11,18,32,0.6); backdrop-filter: blur(4px); z-index: 80; align-items: flex-end; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { width: 100%; max-width: 520px; max-height: 88dvh; overflow-y: auto; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 12px 18px max(22px, env(safe-area-inset-bottom)); animation: sheetUp 0.2s ease; }
+    @keyframes sheetUp { from { transform: translateY(32px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: #CBD5E1; margin: 0 auto 14px; }
+    .sheet-title { font-size: 18px; font-weight: 800; color: var(--navy); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-    .stat-lbl {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
+    .detail-grid { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; display: grid; gap: 9px; }
+    .detail-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: 13.5px; border-bottom: 1px solid #ECE7DA; padding-bottom: 8px; }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .detail-key { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .detail-val { color: var(--navy); font-weight: 600; text-align: right; word-break: break-word; }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 0;
-      width: 100%;
-      max-width: 520px;
-      background: var(--navy);
-      color: #94A3B8;
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px max(10px, env(safe-area-inset-bottom));
-      z-index: 45;
-      box-shadow: 0 -6px 24px rgba(10, 17, 32, 0.22);
-    }
+    /* Login */
+    #loginScreen { position: fixed; inset: 0; background: linear-gradient(160deg, var(--navy) 0%, #16233D 100%); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    #loginScreen.hidden { display: none; }
+    .login-card { width: 100%; max-width: 390px; background: #FFFFFF; border-radius: 24px; padding: 26px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
 
-    @media (min-width: 560px) {
-      .bottom-nav {
-        bottom: 18px;
-        border-radius: 0 0 28px 28px;
-      }
-    }
+    /* Save Toast */
+    #saveToast { display: none; position: fixed; inset: 0; z-index: 120; align-items: center; justify-content: center; pointer-events: none; }
+    #saveToast.show { display: flex; }
+    .save-burst { background: var(--navy); color: #FFFFFF; padding: 20px 26px; border-radius: 22px; text-align: center; box-shadow: 0 16px 40px rgba(11,18,32,0.35); animation: popIn 0.22s ease; }
+    .save-check { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; margin: 0 auto 10px; }
+    @keyframes popIn { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    body.keyboard-open .bottom-nav {
-      display: none !important;
-    }
-
-    .nav-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: #94A3B8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px !important;
-      font-weight: 600;
-      padding: 4px 2px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--gold);
-    }
-
-    .nav-btn svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    /* Modals & Sheets (Fully hidden when closed - no peeking handle!) */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 17, 32, 0.58);
-      backdrop-filter: blur(3px);
-      z-index: 80;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      background: #FFFFFF;
-      border-radius: 24px 24px 0 0;
-      padding: 12px 18px max(22px, env(safe-area-inset-bottom));
-      animation: sheetUp 0.22s ease;
-    }
-
-    @keyframes sheetUp {
-      from { transform: translateY(32px); opacity: 0.7; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .sheet-handle {
-      width: 40px;
-      height: 4px;
-      border-radius: 999px;
-      background: #CBD5E1;
-      margin: 0 auto 14px;
-    }
-
-    .sheet-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 0 0 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Fullscreen Login Overlay */
-    #loginScreen {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(160deg, var(--navy) 0%, #16233D 100%);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    #loginScreen.hidden {
-      display: none;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: #FFFFFF;
-      border-radius: 24px;
-      padding: 26px 22px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-    }
-
-    /* Save Burst Overlay */
-    #saveToast {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    #saveToast.show {
-      display: flex;
-    }
-
-    .save-burst {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 20px 26px;
-      border-radius: 22px;
-      text-align: center;
-      box-shadow: 0 16px 40px rgba(10,17,32,0.35);
-      animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-    }
-
-    .save-check {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: 800;
-      margin: 0 auto 10px;
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0.7); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    /* Permission Switches */
-    .perm-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #F1ECE2;
-      font-size: 13px;
-    }
-
+    .perm-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #F1ECE2; font-size: 13px; }
     .perm-row:last-child { border-bottom: none; }
-
-    .dup-warn {
-      display: none;
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--amber-bg);
-      color: #92400E;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
+    .dup-warn { display: none; margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--amber-bg); color: #92400E; font-size: 12px; font-weight: 600; }
     .dup-warn.show { display: block; }
-
-    .empty-state {
-      text-align: center;
-      padding: 34px 16px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .audit-item {
-      padding: 10px 0;
-      border-bottom: 1px solid #F1ECE2;
-      font-size: 13px;
-    }
-
+    .empty-state { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 14px; background: #FFFFFF; border: 1px dashed var(--border); border-radius: 16px; }
+    .audit-item { padding: 10px 0; border-bottom: 1px solid #F1ECE2; font-size: 13px; }
     .audit-item:last-child { border-bottom: none; }
   </style>
 </head>
@@ -943,10 +380,10 @@
       <div class="session-bar">
         <div class="session-left">
           <div class="session-pin">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
           <div style="min-width:0;">
-            <div class="session-label">SESSION LOCKED 🔒</div>
+            <div class="session-label">SESSION LOCKED</div>
             <div class="session-place" id="currentPlaceDisplay">Kundgol</div>
           </div>
         </div>
@@ -957,26 +394,26 @@
     <!-- VIEW: Quick Add -->
     <main id="view-quick-add" class="view active">
       <div class="seg-toggle">
-        <button type="button" id="segFarmer" class="seg-btn active" onclick="setFormMode('farmer')">🌾 Add Farmer</button>
-        <button type="button" id="segDriver" class="seg-btn" onclick="setFormMode('driver')">🚚 Add Driver</button>
+        <button type="button" id="segFarmer" class="seg-btn active" onclick="setFormMode('farmer')">Add Farmer</button>
+        <button type="button" id="segDriver" class="seg-btn" onclick="setFormMode('driver')">Add Driver</button>
       </div>
 
       <!-- Farmer Form -->
       <div id="farmerFormCard" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div style="font-size:15px;font-weight:800;color:var(--navy);" id="farmerFormTitle">New Farmer Entry</div>
-          <button type="button" class="mini-chip-btn" onclick="importFromContacts('farmer')">📇 Import Contact</button>
+          <button type="button" class="mini-chip-btn" onclick="importFromContacts('farmer')">Import Contact</button>
         </div>
 
         <div class="field">
           <div class="field-head">
-            <label class="field-label" for="farmerName">Farmer Name (Optional — blank saves as Unknown)</label>
+            <label class="field-label" for="farmerName">Farmer Name (Blank = Unknown)</label>
             <div class="field-actions">
               <button type="button" class="mini-chip-btn" onclick="pasteInto('farmerName')">Paste</button>
               <button type="button" class="mini-chip-btn" onclick="copyFrom('farmerName')">Copy</button>
             </div>
           </div>
-          <input id="farmerName" class="input" type="text" placeholder="Leave blank for Unknown Farmer" enterkeyhint="next" />
+          <input id="farmerName" class="input" type="text" placeholder="Optional — enter name or leave blank" enterkeyhint="next" />
         </div>
 
         <div class="grid-2">
@@ -985,14 +422,14 @@
               <label class="field-label" for="farmerPhone">Phone No. *</label>
               <span class="tabular" id="phoneCount" style="font-size:11px;font-weight:700;color:var(--muted);">0/10</span>
             </div>
-            <input id="farmerPhone" class="input tabular" type="tel" inputmode="numeric" maxlength="10" placeholder="9845201894" enterkeyhint="next" />
+            <input id="farmerPhone" class="input tabular" type="tel" inputmode="numeric" placeholder="9845201894" enterkeyhint="next" />
           </div>
           <div class="field">
             <div class="field-head">
               <label class="field-label" for="farmerAltPhone">Alt Phone</label>
-              <button type="button" class="mini-chip-btn" onclick="pasteInto('farmerPhone', true)">Paste</button>
+              <button type="button" class="mini-chip-btn" onclick="pasteInto('farmerPhone', true)">Paste #</button>
             </div>
-            <input id="farmerAltPhone" class="input tabular" type="tel" inputmode="numeric" maxlength="10" placeholder="Optional" enterkeyhint="next" />
+            <input id="farmerAltPhone" class="input tabular" type="tel" inputmode="numeric" placeholder="Optional" enterkeyhint="next" />
           </div>
         </div>
         <div id="dupWarn" class="dup-warn"></div>
@@ -1009,7 +446,7 @@
         <div class="field">
           <div class="field-head">
             <label class="field-label" for="driverSelect">Driver / Vehicle</label>
-            <button type="button" class="mini-chip-btn" onclick="setFormMode('driver')">+ Add New Driver</button>
+            <button type="button" class="mini-chip-btn" onclick="setFormMode('driver')">+ Add Driver</button>
           </div>
           <select id="driverSelect" class="select"></select>
         </div>
@@ -1028,7 +465,7 @@
           <div class="toggle-row">
             <div>
               <div style="font-size:13px;font-weight:700;color:var(--navy);">WhatsApp Reminder</div>
-              <div style="font-size:11px;color:var(--muted);">Show in Today's reminder queue</div>
+              <div style="font-size:11px;color:var(--muted);">Show in Reminders queue</div>
             </div>
             <label class="switch">
               <input id="waReminderToggle" type="checkbox" checked />
@@ -1050,7 +487,7 @@
       <div id="driverFormCard" class="card" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div style="font-size:15px;font-weight:800;color:var(--navy);">New Driver Entry</div>
-          <button type="button" class="mini-chip-btn" onclick="importFromContacts('driver')">📇 Import Contact</button>
+          <button type="button" class="mini-chip-btn" onclick="importFromContacts('driver')">Import Contact</button>
         </div>
         <div class="field">
           <label class="field-label" for="driverName" style="display:block;margin-bottom:6px;">Driver Name *</label>
@@ -1059,7 +496,7 @@
         <div class="grid-2">
           <div class="field">
             <label class="field-label" for="driverPhone" style="display:block;margin-bottom:6px;">Phone No. *</label>
-            <input id="driverPhone" class="input tabular" type="tel" inputmode="numeric" maxlength="14" placeholder="9900112233" enterkeyhint="next" />
+            <input id="driverPhone" class="input tabular" type="tel" inputmode="numeric" placeholder="9900112233" enterkeyhint="next" />
           </div>
           <div class="field">
             <label class="field-label" for="driverVehicle" style="display:block;margin-bottom:6px;">Vehicle No.</label>
@@ -1076,38 +513,93 @@
 
     <!-- VIEW: Reminders -->
     <main id="view-reminders" class="view">
-      <div class="filter-row">
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input id="remSearch" class="search-input" type="text" placeholder="Search reminders by name, phone, village..." autocomplete="off" />
+        <button type="button" class="search-clear" id="remSearchClear" onclick="clearSearch('remSearch')">✕</button>
+      </div>
+
+      <div class="filter-row" id="remFilterPills">
         <button type="button" class="pill active" onclick="setRemFilter('today', this)">Today</button>
         <button type="button" class="pill" onclick="setRemFilter('overdue', this)">Overdue</button>
         <button type="button" class="pill" onclick="setRemFilter('tomorrow', this)">Tomorrow</button>
-        <button type="button" class="pill" onclick="setRemFilter('all', this)">All Upcoming</button>
+        <button type="button" class="pill" onclick="setRemFilter('week', this)">This Week</button>
+        <button type="button" class="pill" onclick="setRemFilter('specific', this)">Specific Date</button>
+        <button type="button" class="pill" onclick="setRemFilter('range', this)">Date Range</button>
+        <button type="button" class="pill" onclick="setRemFilter('upcoming', this)">All Upcoming</button>
       </div>
+
+      <div id="remDatePanel" class="custom-date-panel">
+        <div id="remSpecificWrap" style="display:none;">
+          <label class="field-label" style="display:block;margin-bottom:5px;">Select Specific Date</label>
+          <input id="remSpecificDate" type="date" onchange="renderReminders()" />
+        </div>
+        <div id="remRangeWrap" class="grid-2" style="display:none;">
+          <div>
+            <label class="field-label" style="display:block;margin-bottom:5px;">From Date</label>
+            <input id="remRangeFrom" type="date" onchange="renderReminders()" />
+          </div>
+          <div>
+            <label class="field-label" style="display:block;margin-bottom:5px;">To Date</label>
+            <input id="remRangeTo" type="date" onchange="renderReminders()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="remCountText">0 reminders</span>
+        <select id="remSort" class="sort-select" onchange="renderReminders()">
+          <option value="dateAsc">Soonest Date</option>
+          <option value="dateDesc">Latest Date</option>
+          <option value="nameAsc">Name (A–Z)</option>
+          <option value="placeAsc">Village (A–Z)</option>
+        </select>
+      </div>
+
       <div id="remindersList"></div>
     </main>
 
     <!-- VIEW: Directory -->
     <main id="view-directory" class="view">
-      <div class="card" style="padding:12px;">
-        <input id="dirSearch" class="input" type="search" placeholder="Search farmer, phone, village, driver..." oninput="renderDirectory()" />
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input id="dirSearch" class="search-input" type="text" placeholder="Search farmer, phone, village, driver..." autocomplete="off" />
+        <button type="button" class="search-clear" id="dirSearchClear" onclick="clearSearch('dirSearch')">✕</button>
       </div>
-      <div class="filter-row">
+
+      <div class="filter-row" id="dirFilterPills">
         <button type="button" class="pill active" onclick="setDirFilter('all', this)">All Farmers</button>
         <button type="button" class="pill" onclick="setDirFilter('pending', this)">Pending Name</button>
         <button type="button" class="pill" onclick="setDirFilter('place', this)">Current Place</button>
         <button type="button" class="pill" onclick="setDirFilter('drivers', this)">Drivers</button>
       </div>
+
+      <div class="results-bar">
+        <span id="dirCountText">0 records</span>
+        <select id="dirSort" class="sort-select" onchange="renderDirectory()">
+          <option value="recent">Newest Added</option>
+          <option value="nameAsc">Name (A–Z)</option>
+          <option value="placeAsc">Village (A–Z)</option>
+          <option value="dateAsc">Arrival Date</option>
+        </select>
+      </div>
+
       <div id="directoryList"></div>
     </main>
 
     <!-- VIEW: History -->
     <main id="view-history" class="view">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
           <div>
             <div style="font-size:16px;font-weight:800;color:var(--navy);">Daily Visit History</div>
-            <div style="font-size:12px;color:var(--muted);">Places visited &amp; entries logged (IST)</div>
+            <div style="font-size:12px;color:var(--muted);">Places visited &amp; entries (IST)</div>
           </div>
-          <input id="historyDate" type="date" style="width:148px !important;padding:8px 10px;" onchange="renderHistory()" />
+          <input id="historyDate" type="date" style="width:146px !important;padding:8px 9px;" onchange="renderHistory()" />
         </div>
         <div class="stats-grid">
           <div class="stat-box"><div class="stat-num tabular" id="histPlacesCount">0</div><div class="stat-lbl">Places</div></div>
@@ -1115,21 +607,37 @@
           <div class="stat-box"><div class="stat-num tabular" id="histDriversCount">0</div><div class="stat-lbl">Drivers</div></div>
         </div>
       </div>
+
+      <div class="search-box">
+        <span class="search-icon">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input id="histSearch" class="search-input" type="text" placeholder="Filter history by staff or village..." autocomplete="off" />
+        <button type="button" class="search-clear" id="histSearchClear" onclick="clearSearch('histSearch')">✕</button>
+      </div>
+
       <div id="historyRoutes"></div>
     </main>
 
-    <!-- VIEW: Admin (Visible ONLY to admin pranav) -->
+    <!-- VIEW: Admin (ONLY admin pranav) -->
     <main id="view-admin" class="view">
       <div class="card">
         <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;">Team &amp; Permissions</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Manage staff accounts &amp; access rights (synced live)</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Manage staff accounts &amp; access rights</div>
         <div id="adminUsersList"></div>
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <div style="font-size:16px;font-weight:800;color:var(--navy);">Live Activity &amp; Audit Log</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="font-size:16px;font-weight:800;color:var(--navy);">Activity &amp; Audit Log</div>
           <span class="badge badge-gold">Admin Only</span>
+        </div>
+        <div class="search-box" style="margin-bottom:8px;">
+          <span class="search-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="auditSearch" class="search-input" style="background:var(--surface);" type="text" placeholder="Search logs by user, action, phone..." autocomplete="off" />
+          <button type="button" class="search-clear" id="auditSearchClear" onclick="clearSearch('auditSearch')">✕</button>
         </div>
         <div id="adminAuditList" style="max-height:360px;overflow-y:auto;"></div>
       </div>
@@ -1176,15 +684,45 @@
     </div>
   </div>
 
-  <!-- Profile Modal -->
+  <!-- Rich Detail Popup Modal -->
   <div id="profileModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('profileModal')">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-title">
-        <span id="profileTitle">Profile</span>
+        <span id="profileTitle" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Details</span>
         <button type="button" class="btn-secondary" onclick="closeModal('profileModal')">Close</button>
       </div>
       <div id="profileBody"></div>
+    </div>
+  </div>
+
+  <!-- Post-Call Notes Modal (Properly top-level, fixed outside saveToast!) -->
+  <div id="callNoteModal" class="modal-backdrop" onclick="if(event.target===this) closeCallNoteModal()">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title">
+        <span>Post-Call Notes</span>
+        <button type="button" class="btn-secondary" onclick="closeCallNoteModal()">Skip</button>
+      </div>
+      <div id="callNoteWho" style="font-size:13px;color:var(--muted);margin-bottom:12px;"></div>
+
+      <div class="field" id="callNoteNameWrap" style="display:none;">
+        <label class="field-label" style="display:block;margin-bottom:6px;">Save Real Name (Optional)</label>
+        <input id="callNoteFarmerName" class="input" type="text" placeholder="Enter farmer's real name..." />
+      </div>
+
+      <div class="field">
+        <label class="field-label" style="display:block;margin-bottom:6px;">Quick Outcome / Notes</label>
+        <div class="chip-row" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;">
+          <button type="button" class="date-chip" onclick="appendCallChip('Picked up')">Picked up</button>
+          <button type="button" class="date-chip" onclick="appendCallChip('No answer')">No answer</button>
+          <button type="button" class="date-chip" onclick="appendCallChip('Coming tomorrow')">Coming tomorrow</button>
+          <button type="button" class="date-chip" onclick="appendCallChip('Call back later')">Call back later</button>
+        </div>
+        <textarea id="callNoteText" class="textarea" placeholder="What did you discuss? e.g., Bringing 40 bags chilli morning..."></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="saveCallNote()">✓ Save Call Note</button>
     </div>
   </div>
 
@@ -1203,7 +741,7 @@
     </div>
   </div>
 
-  <!-- Export CSV Modal (PIN Protected) -->
+  <!-- Export CSV Modal -->
   <div id="exportModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('exportModal')">
     <div class="modal-sheet">
       <div class="sheet-handle"></div>
@@ -1230,43 +768,11 @@
         <input id="expPin" class="input tabular" type="password" inputmode="numeric" placeholder="Enter PIN (default: 1234)" />
       </div>
       <button type="button" class="btn-primary" onclick="executeCsvExport()">Download CSV to Device</button>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">
-        Direct local download only • Logged in Admin Audit Trail
-      </div>
     </div>
   </div>
 
   <!-- Save Burst Toast -->
   <div id="saveToast">
-    <!-- Post-Call Notes Modal -->
-<div id="callNoteModal" class="modal-backdrop" onclick="if(event.target===this) closeCallNoteModal()">
-  <div class="modal-sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-title">
-      <span>Post-Call Notes</span>
-      <button type="button" class="btn-secondary" onclick="closeCallNoteModal()">Skip</button>
-    </div>
-    <div id="callNoteWho" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></div>
-
-    <div class="field" id="callNoteNameWrap" style="display:none;">
-      <label class="field-label" style="display:block;margin-bottom:6px;">Save Real Name (Optional)</label>
-      <input id="callNoteFarmerName" class="input" type="text" placeholder="Enter farmer's real name..." />
-    </div>
-
-    <div class="field">
-      <label class="field-label" style="display:block;margin-bottom:6px;">Call Outcome / Notes</label>
-      <div class="chip-row" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;">
-        <button type="button" class="date-chip" onclick="appendCallChip('Picked up')">Picked up</button>
-        <button type="button" class="date-chip" onclick="appendCallChip('No answer')">No answer</button>
-        <button type="button" class="date-chip" onclick="appendCallChip('Coming tomorrow')">Coming tomorrow</button>
-        <button type="button" class="date-chip" onclick="appendCallChip('Call back later')">Call back later</button>
-      </div>
-      <textarea id="callNoteText" class="textarea" placeholder="What did you discuss? e.g., Bringing 40 bags chilli morning..."></textarea>
-    </div>
-
-    <button type="button" class="btn-primary" onclick="saveCallNote()">✓ Save Call Note</button>
-  </div>
-</div>
     <div class="save-burst">
       <div class="save-check">✓</div>
       <div style="font-size:16px;font-weight:800;" id="saveToastTitle">Saved!</div>
@@ -1282,27 +788,6 @@
       enableIndexedDbPersistence, query, orderBy, limit
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    ['farmerPhone', 'farmerAltPhone', 'driverPhone'].forEach((id) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-
-  el.addEventListener('input', () => {
-    const digitsOnly = el.value.replace(/\D/g, '');
-    // If pasted with +91 or leading 0, take the last 10 digits; otherwise cap at first 10
-    const normalized = digitsOnly.length > 10 && /^(91|0)/.test(digitsOnly)
-      ? digitsOnly.slice(-10)
-      : digitsOnly.slice(0, 10);
-
-    if (el.value !== normalized) {
-      el.value = normalized;
-    }
-
-    if (id === 'farmerPhone') {
-      document.getElementById('phoneCount').textContent = `${normalized.length}/10`;
-    }
-  });
-});
-
     const firebaseConfig = {
       apiKey: "AIzaSyBIY4o3nHxCYRL0Bi8M-Sn1OWvNvbMQwxg",
       authDomain: "fieldsynccmr.firebaseapp.com",
@@ -1316,6 +801,7 @@
     const LS_KEY = 'fieldsync_crm_cache_v3';
     const USER_KEY = 'fieldsync_session_user_v3';
     const PLACE_KEY = 'fieldsync_locked_place_v3';
+    const LAST_CALL_KEY = 'fieldsync_pending_call_v1';
 
     const DEFAULT_USERS = {
       pranav: {
@@ -1351,72 +837,90 @@
     let pendingDupData = null;
 
     // Helpers
-    function todayIST() {
-      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    function todayIST() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); }
+    function addDaysIST(offset) { return new Date(Date.now() + offset * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); }
+    function formatTimeIST(iso) { return new Date(iso || Date.now()).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(); }
+    function formatDateShort(dateStr) {
+      if (!dateStr) return 'No date';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      if (!y || !m || !d) return dateStr;
+      return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
     }
-
-    function addDaysIST(offset) {
-      const d = new Date(Date.now() + offset * 86400000);
-      return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    function initials(name) {
+      const words = String(name || 'U').trim().split(/\s+/);
+      return ((words[0]?.[0] || '') + (words[1]?.[0] || '')).toUpperCase() || 'U';
     }
-
-    function formatTimeIST(iso) {
-      return new Date(iso || Date.now()).toLocaleTimeString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
-      }).toUpperCase();
-    }
-
     function cleanPhone(v) {
       const digits = String(v || '').replace(/\D/g, '');
-      return digits.length > 10 ? digits.slice(-10) : digits;
+      if (digits.length > 10 && digits.startsWith('91')) return digits.slice(-10);
+      if (digits.length > 10 && digits.startsWith('0')) return digits.slice(-10);
+      return digits.slice(0, 10);
     }
-
-    function haptic(ms = 14) {
-      if (navigator.vibrate) {
-        try { navigator.vibrate(ms); } catch {}
-      }
-    }
-
-    function uid(prefix = 'id') {
-      if (crypto && crypto.randomUUID) return `${prefix}_${crypto.randomUUID()}`;
-      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    }
-
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, m => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-      }[m]));
-    }
-
-    function saveLocalCache() {
-      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {}
-    }
-
+    function haptic(ms = 14) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch {} } }
+    function uid(prefix = 'id') { return (crypto && crypto.randomUUID) ? `${prefix}_${crypto.randomUUID()}` : `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`; }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function saveLocalCache() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {} }
     function loadLocalCache() {
       try {
         const raw = localStorage.getItem(LS_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            users: { ...structuredClone(DEFAULT_USERS), ...(parsed.users || {}) }
-          };
+          state = { ...state, ...parsed, users: { ...structuredClone(DEFAULT_USERS), ...(parsed.users || {}) } };
         }
       } catch {}
     }
-
     function setSyncStatus(status, label) {
-      const dot = document.getElementById('syncDot');
-      const txt = document.getElementById('syncText');
-      dot.className = 'sync-dot ' + (status === 'synced' ? 'synced' : status === 'offline' ? 'offline' : '');
-      txt.textContent = label;
+      document.getElementById('syncDot').className = 'sync-dot ' + (status === 'synced' ? 'synced' : status === 'offline' ? 'offline' : '');
+      document.getElementById('syncText').textContent = label;
     }
 
-    // Cloud Init
+    // Smart Paste + 10-Digit Strip (never drops the last digit on dashed strings)
+    function bindPhoneInput(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const sync = () => {
+        const cleaned = cleanPhone(el.value);
+        if (el.value !== cleaned) el.value = cleaned;
+        if (id === 'farmerPhone') {
+          document.getElementById('phoneCount').textContent = `${cleaned.length}/10`;
+          const warn = document.getElementById('dupWarn');
+          if (cleaned.length === 10) {
+            const existing = state.farmers.find(f => !f.deleted && f.id !== editingFarmerId && cleanPhone(f.phone) === cleaned);
+            if (existing) {
+              warn.textContent = `Already saved: ${existing.name} (${existing.place}). Saving will ask how to handle.`;
+              warn.classList.add('show');
+              return;
+            }
+          }
+          warn.classList.remove('show');
+        }
+      };
+      el.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData || window.clipboardData).getData('text');
+        if (pasted) { e.preventDefault(); el.value = cleanPhone(pasted); sync(); haptic(10); }
+      });
+      el.addEventListener('input', sync);
+    }
+
+    // Instant Search + Clear X
+    function bindInstantSearch(inputId, clearBtnId, renderFn) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(clearBtnId);
+      if (!input || !btn) return;
+      const run = () => { btn.classList.toggle('visible', input.value.length > 0); renderFn(); };
+      input.addEventListener('input', run);
+      input.addEventListener('search', run);
+    }
+    window.clearSearch = function(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.value = '';
+      el.dispatchEvent(new Event('input'));
+      el.focus();
+      haptic(8);
+    };
+
+    // Firebase
     async function initFirebase() {
       loadLocalCache();
       try {
@@ -1429,76 +933,42 @@
         setSyncStatus('synced', 'Synced');
         attachListeners();
       } catch (err) {
-        console.warn('Offline/Local mode:', err);
+        console.warn('Local mode:', err);
         setSyncStatus('offline', 'Local');
       }
     }
 
     function attachListeners() {
       if (!db) return;
-      onSnapshot(collection(db, 'farmers'), snap => {
-        state.farmers = snap.docs.map(d => d.data());
-        saveLocalCache();
-        refreshAllViews();
-      });
-      onSnapshot(collection(db, 'drivers'), snap => {
-        state.drivers = snap.docs.map(d => d.data());
-        saveLocalCache();
-        populateDriverSelect();
-        refreshAllViews();
-      });
+      onSnapshot(collection(db, 'farmers'), snap => { state.farmers = snap.docs.map(d => d.data()); saveLocalCache(); refreshAllViews(); });
+      onSnapshot(collection(db, 'drivers'), snap => { state.drivers = snap.docs.map(d => d.data()); saveLocalCache(); populateDriverSelect(); refreshAllViews(); });
       onSnapshot(collection(db, 'places'), snap => {
         const names = snap.docs.map(d => d.data().name).filter(Boolean);
-        if (names.length) {
-          state.places = Array.from(new Set([...state.places, ...names]));
-          saveLocalCache();
-          renderPlacesModal();
-        }
+        if (names.length) { state.places = Array.from(new Set([...state.places, ...names])); saveLocalCache(); renderPlacesModal(); }
       });
       onSnapshot(collection(db, 'app_users'), snap => {
         if (!snap.empty) {
           const map = { ...structuredClone(DEFAULT_USERS) };
           snap.docs.forEach(d => { map[d.id] = d.data(); });
-          state.users = map;
-          saveLocalCache();
+          state.users = map; saveLocalCache();
           if (currentUser && state.users[currentUser.id]) currentUser = state.users[currentUser.id];
           renderAdminPanel();
         }
       });
-      onSnapshot(query(collection(db, 'audit_logs'), orderBy('ts', 'desc'), limit(120)), snap => {
-        state.auditLogs = snap.docs.map(d => d.data());
-        saveLocalCache();
-        renderAdminPanel();
-      });
-      onSnapshot(collection(db, 'visit_logs'), snap => {
-        state.visitLogs = snap.docs.map(d => d.data());
-        saveLocalCache();
-        renderHistory();
-      });
+      onSnapshot(query(collection(db, 'audit_logs'), orderBy('ts', 'desc'), limit(120)), snap => { state.auditLogs = snap.docs.map(d => d.data()); saveLocalCache(); renderAdminPanel(); });
+      onSnapshot(collection(db, 'visit_logs'), snap => { state.visitLogs = snap.docs.map(d => d.data()); saveLocalCache(); renderHistory(); });
     }
 
     async function cloudSet(colName, id, data) {
       saveLocalCache();
       if (isCloudReady && db) {
-        try {
-          await setDoc(doc(db, colName, id), data, { merge: true });
-          setSyncStatus('synced', 'Synced');
-        } catch {
-          setSyncStatus('offline', 'Queued');
-        }
+        try { await setDoc(doc(db, colName, id), data, { merge: true }); setSyncStatus('synced', 'Synced'); }
+        catch { setSyncStatus('offline', 'Queued'); }
       }
     }
 
     async function logAudit(action, details) {
-      const entry = {
-        id: uid('aud'),
-        userId: currentUser ? currentUser.id : 'system',
-        userName: currentUser ? currentUser.name : 'System',
-        action,
-        details,
-        date: todayIST(),
-        ts: new Date().toISOString()
-      };
+      const entry = { id: uid('aud'), userId: currentUser ? currentUser.id : 'system', userName: currentUser ? currentUser.name : 'System', action, details, date: todayIST(), ts: new Date().toISOString() };
       state.auditLogs.unshift(entry);
       if (state.auditLogs.length > 200) state.auditLogs.length = 200;
       await cloudSet('audit_logs', entry.id, entry);
@@ -1509,15 +979,9 @@
       const date = todayIST();
       const id = `${date}_${currentUser.id}`;
       let log = state.visitLogs.find(v => v.id === id);
-      if (!log) {
-        log = { id, date, userId: currentUser.id, userName: currentUser.name, stops: [] };
-        state.visitLogs.push(log);
-      }
+      if (!log) { log = { id, date, userId: currentUser.id, userName: currentUser.name, stops: [] }; state.visitLogs.push(log); }
       const last = log.stops[log.stops.length - 1];
-      if (!last || last.place !== placeName) {
-        log.stops.push({ place: placeName, time: new Date().toISOString() });
-        await cloudSet('visit_logs', id, log);
-      }
+      if (!last || last.place !== placeName) { log.stops.push({ place: placeName, time: new Date().toISOString() }); await cloudSet('visit_logs', id, log); }
     }
 
     // Auth
@@ -1526,46 +990,28 @@
       const pin = document.getElementById('loginPin').value.trim();
       const errEl = document.getElementById('loginError');
       errEl.style.display = 'none';
-
       const user = state.users[id];
-      if (!user || user.pin !== pin) {
-        errEl.textContent = 'Invalid User ID or PIN.';
-        errEl.style.display = 'block';
-        haptic(40);
-        return;
-      }
-      if (!user.enabled) {
-        errEl.textContent = 'This account is disabled by Admin.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      currentUser = user;
-      localStorage.setItem(USER_KEY, user.id);
+      if (!user || user.pin !== pin) { errEl.textContent = 'Invalid User ID or PIN.'; errEl.style.display = 'block'; haptic(40); return; }
+      if (!user.enabled) { errEl.textContent = 'This account is disabled by Admin.'; errEl.style.display = 'block'; return; }
+      currentUser = user; localStorage.setItem(USER_KEY, user.id);
       document.getElementById('loginScreen').classList.add('hidden');
       applyUserUI();
       await logAudit('LOGIN', `Logged in from ${navigator.platform || 'device'}`);
       await recordPlaceVisit(currentPlace);
-      refreshAllViews();
-      haptic(20);
+      refreshAllViews(); haptic(20);
     };
-
     window.handleLogout = async function() {
       if (currentUser) await logAudit('LOGOUT', 'Signed out');
-      currentUser = null;
-      localStorage.removeItem(USER_KEY);
+      currentUser = null; localStorage.removeItem(USER_KEY);
       document.getElementById('loginPin').value = '';
       document.getElementById('loginScreen').classList.remove('hidden');
     };
-
     function applyUserUI() {
       if (!currentUser) return;
       document.getElementById('headerUserSub').textContent = `${currentUser.name} • APMC Hubballi`;
       document.getElementById('navAdminBtn').style.display = currentUser.role === 'admin' ? 'flex' : 'none';
       document.getElementById('currentPlaceDisplay').textContent = currentPlace;
-      document.getElementById('saveFarmerBtn').textContent = editingFarmerId
-        ? '✓ Update Farmer'
-        : `✓ Save & Stay in ${currentPlace}`;
+      document.getElementById('saveFarmerBtn').textContent = editingFarmerId ? '✓ Update Farmer' : `✓ Save & Stay in ${currentPlace}`;
     }
 
     // Navigation & Modals
@@ -1573,46 +1019,30 @@
       haptic(10);
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${tab}`).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
-      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'reminders') renderReminders();
       if (tab === 'directory') renderDirectory();
       if (tab === 'history') renderHistory();
       if (tab === 'admin') renderAdminPanel();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-
-    window.openPlaceModal = function() {
-      renderPlacesModal();
-      document.getElementById('placeModal').classList.add('open');
-    };
-
-    window.closeModal = function(id) {
-      document.getElementById(id).classList.remove('open');
-    };
+    window.openPlaceModal = function() { renderPlacesModal(); document.getElementById('placeModal').classList.add('open'); };
+    window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
 
     function renderPlacesModal() {
-      const el = document.getElementById('placesModalList');
-      el.innerHTML = state.places.map(p => `
+      document.getElementById('placesModalList').innerHTML = state.places.map(p => `
         <button type="button" class="btn-secondary" style="text-align:left;display:flex;justify-content:space-between;align-items:center;${p===currentPlace?'background:var(--gold-light);border-color:var(--gold);':''}" onclick="selectPlace('${esc(p)}')">
           <span>📍 ${esc(p)}</span>
           ${p === currentPlace ? '<span class="badge badge-gold">Locked</span>' : ''}
         </button>
       `).join('');
     }
-
     window.selectPlace = async function(place) {
-      currentPlace = place;
-      localStorage.setItem(PLACE_KEY, place);
-      applyUserUI();
-      closeModal('placeModal');
-      await recordPlaceVisit(place);
+      currentPlace = place; localStorage.setItem(PLACE_KEY, place); applyUserUI();
+      closeModal('placeModal'); await recordPlaceVisit(place);
       await logAudit('PLACE_SWITCH', `Switched session lock to ${place}`);
-      renderHistory();
-      haptic(15);
+      renderHistory(); renderDirectory(); haptic(15);
     };
-
     window.addPlace = async function() {
       const input = document.getElementById('newPlaceInput');
       const name = input.value.trim();
@@ -1622,8 +1052,7 @@
         state.places.push(name);
         await cloudSet('places', norm.replace(/[^a-z0-9]/g, '_'), { name, createdAt: new Date().toISOString() });
       }
-      input.value = '';
-      await selectPlace(name);
+      input.value = ''; await selectPlace(name);
     };
 
     // Form Mode
@@ -1634,115 +1063,50 @@
       document.getElementById('driverFormCard').style.display = mode === 'driver' ? 'block' : 'none';
       haptic(10);
     };
-
     window.setQuickDate = function(offset) {
-      const val = addDaysIST(offset);
-      document.getElementById('arrivalDate').value = val;
-      document.querySelectorAll('.date-chip').forEach(c => {
-        c.classList.toggle('active', Number(c.dataset.offset) === offset);
-      });
+      document.getElementById('arrivalDate').value = addDaysIST(offset);
+      document.querySelectorAll('.date-chip').forEach(c => c.classList.toggle('active', Number(c.dataset.offset) === offset));
       haptic(8);
     };
-
     function populateDriverSelect() {
       const sel = document.getElementById('driverSelect');
-      const active = state.drivers.filter(d => !d.deleted);
       sel.innerHTML = `<option value="">Select driver / vehicle...</option>` +
-        active.map(d => `<option value="${esc(d.id)}">${esc(d.name)}${d.vehicle ? ' — ' + esc(d.vehicle) : ''}</option>`).join('');
+        state.drivers.filter(d => !d.deleted).map(d => `<option value="${esc(d.id)}">${esc(d.name)}${d.vehicle ? ' — ' + esc(d.vehicle) : ''}</option>`).join('');
     }
 
-    // Referred By Search (Strictly Unlinked when Empty)
+    // Referred By (Strictly unlinked when empty)
     const refInput = document.getElementById('referredByInput');
     const refDropdown = document.getElementById('refDropdown');
-
     function updateRefBadge() {
-      const status = document.getElementById('refLinkStatus');
-      if (refInput.dataset.selectedId) {
-        status.textContent = 'Linked';
-        status.className = 'badge badge-green';
-      } else {
-        status.textContent = 'Unlinked';
-        status.className = 'badge badge-gold';
-      }
+      const s = document.getElementById('refLinkStatus');
+      s.textContent = refInput.dataset.selectedId ? 'Linked' : 'Unlinked';
+      s.className = refInput.dataset.selectedId ? 'badge badge-green' : 'badge badge-gold';
     }
-
     refInput.addEventListener('input', () => {
-      // Clearing or editing text clears any previously selected farmer ID
-      refInput.dataset.selectedId = '';
-      updateRefBadge();
+      refInput.dataset.selectedId = ''; updateRefBadge();
       const q = refInput.value.trim().toLowerCase();
-      if (!q) {
-        refDropdown.classList.remove('open');
-        return;
-      }
-      const matches = state.farmers.filter(f =>
-        !f.deleted &&
-        f.id !== editingFarmerId &&
-        (f.name.toLowerCase().includes(q) || String(f.phone || '').includes(q))
-      ).slice(0, 6);
-
-      if (!matches.length) {
-        refDropdown.classList.remove('open');
-        return;
-      }
-      refDropdown.innerHTML = matches.map(m => `
-        <div class="ref-item" onclick="pickReferrer('${esc(m.id)}','${esc(m.name)}')">
-          <div><strong>${esc(m.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(m.place)} • ${esc(m.phone)}</div></div>
-          <span class="badge badge-gold">Link</span>
-        </div>
-      `).join('');
+      if (!q) { refDropdown.classList.remove('open'); return; }
+      const matches = state.farmers.filter(f => !f.deleted && f.id !== editingFarmerId && (f.name.toLowerCase().includes(q) || String(f.phone || '').includes(q))).slice(0, 6);
+      if (!matches.length) { refDropdown.classList.remove('open'); return; }
+      refDropdown.innerHTML = matches.map(m => `<div class="ref-item" onclick="pickReferrer('${esc(m.id)}','${esc(m.name)}')"><div><strong>${esc(m.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(m.place)} • ${esc(m.phone)}</div></div><span class="badge badge-gold">Link</span></div>`).join('');
       refDropdown.classList.add('open');
     });
+    refInput.addEventListener('blur', () => setTimeout(() => refDropdown.classList.remove('open'), 180));
+    window.pickReferrer = function(id, name) { refInput.value = name; refInput.dataset.selectedId = id; refDropdown.classList.remove('open'); updateRefBadge(); haptic(10); };
 
-    refInput.addEventListener('blur', () => {
-      setTimeout(() => refDropdown.classList.remove('open'), 180);
-    });
-
-    window.pickReferrer = function(id, name) {
-      refInput.value = name;
-      refInput.dataset.selectedId = id;
-      refDropdown.classList.remove('open');
-      updateRefBadge();
-      haptic(10);
-    };
-
-    // Phone Input Counter & Live Duplicate Warning
-    const phoneInput = document.getElementById('farmerPhone');
-    phoneInput.addEventListener('input', () => {
-      const cleaned = cleanPhone(phoneInput.value);
-      document.getElementById('phoneCount').textContent = `${cleaned.length}/10`;
-      const warn = document.getElementById('dupWarn');
-      if (cleaned.length === 10) {
-        const existing = state.farmers.find(f => !f.deleted && f.id !== editingFarmerId && cleanPhone(f.phone) === cleaned);
-        if (existing) {
-          warn.textContent = `Already saved: ${existing.name} (${existing.place}). Saving will ask how to handle.`;
-          warn.classList.add('show');
-          return;
-        }
-      }
-      warn.classList.remove('show');
-    });
-
-    // Save Burst Toast
     function showSaveToast(title, sub) {
       document.getElementById('saveToastTitle').textContent = title;
       document.getElementById('saveToastSub').textContent = sub;
       const el = document.getElementById('saveToast');
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 1400);
+      setTimeout(() => el.classList.remove('show'), 1350);
     }
 
-    // Save Farmer (Unknown Farmer + Empty Referred By + Duplicate Resolution)
+    // Save Farmer
     window.saveFarmer = async function() {
-      if (currentUser && !currentUser.perms.canAddEdit) {
-        return alert('Permission denied: Admin has restricted adding/editing.');
-      }
+      if (currentUser && !currentUser.perms.canAddEdit) return alert('Permission denied.');
       const phone = cleanPhone(document.getElementById('farmerPhone').value);
-      if (phone.length !== 10) {
-        haptic(40);
-        return alert('Please enter a valid 10-digit phone number.');
-      }
-
+      if (phone.length !== 10) { haptic(40); return alert('Please enter a valid 10-digit phone number.'); }
       const rawName = document.getElementById('farmerName').value.trim();
       const isUnknown = rawName.length === 0;
       const name = isUnknown ? `Unknown Farmer (${currentPlace})` : rawName;
@@ -1756,75 +1120,43 @@
       const existingDup = state.farmers.find(f => !f.deleted && f.id !== editingFarmerId && cleanPhone(f.phone) === phone);
       if (existingDup && !editingFarmerId) {
         pendingDupData = { existing: existingDup, name, isUnknown, phone, altPhone, referredById, driverId, expectedDate, waReminder, notes };
-        document.getElementById('dupModalText').innerHTML =
-          `Number <strong>${esc(phone)}</strong> is already saved under <strong>${esc(existingDup.name)}</strong> (${esc(existingDup.place)}).<br><br>New entry: <strong>${esc(name)}</strong>`;
+        document.getElementById('dupModalText').innerHTML = `Number <strong>${esc(phone)}</strong> is already saved under <strong>${esc(existingDup.name)}</strong> (${esc(existingDup.place)}).<br><br>New entry: <strong>${esc(name)}</strong>`;
         document.getElementById('dupModal').classList.add('open');
         return;
       }
 
       await commitFarmerSave({
-        id: editingFarmerId || uid('f'),
-        name,
-        needsName: isUnknown,
-        phone,
-        altPhone: altPhone || '',
+        id: editingFarmerId || uid('f'), name, needsName: isUnknown, phone, altPhone: altPhone || '',
         place: editingFarmerId ? ((state.farmers.find(f => f.id === editingFarmerId) || {}).place || currentPlace) : currentPlace,
-        referredById,
-        driverId,
-        expectedDate,
-        waReminder,
-        notes,
-        visitDate: todayIST(),
-        createdBy: currentUser ? currentUser.id : 'pranav',
-        updatedAt: new Date().toISOString(),
-        deleted: false
+        referredById, driverId, expectedDate, waReminder, notes, visitDate: todayIST(),
+        createdBy: currentUser ? currentUser.id : 'pranav', updatedAt: new Date().toISOString(), deleted: false
       });
     };
 
     window.resolveDup = async function(mode) {
       if (!pendingDupData) return;
       const { existing, name, isUnknown, altPhone, referredById, driverId, expectedDate, waReminder, notes } = pendingDupData;
-      let finalName = existing.name;
-      let needsName = existing.needsName;
-
-      if (mode === 'replace') {
-        finalName = name;
-        needsName = isUnknown;
-      } else if (mode === 'both') {
-        finalName = `${existing.name} / ${name}`;
-        needsName = false;
-      }
-
+      let finalName = existing.name, needsName = existing.needsName;
+      if (mode === 'replace') { finalName = name; needsName = isUnknown; }
+      else if (mode === 'both') { finalName = `${existing.name} / ${name}`; needsName = false; }
       const merged = {
-        ...existing,
-        name: finalName,
-        needsName,
-        altPhone: altPhone || existing.altPhone || '',
-        referredById: referredById || existing.referredById || null,
-        driverId: driverId || existing.driverId || null,
-        expectedDate: expectedDate || existing.expectedDate,
-        waReminder,
-        notes: [existing.notes, notes].filter(Boolean).join(' | '),
-        updatedAt: new Date().toISOString()
+        ...existing, name: finalName, needsName, altPhone: altPhone || existing.altPhone || '',
+        referredById: referredById || existing.referredById || null, driverId: driverId || existing.driverId || null,
+        expectedDate: expectedDate || existing.expectedDate, waReminder,
+        notes: [existing.notes, notes].filter(Boolean).join(' | '), updatedAt: new Date().toISOString()
       };
-      closeModal('dupModal');
-      pendingDupData = null;
+      closeModal('dupModal'); pendingDupData = null;
       await commitFarmerSave(merged);
     };
 
     async function commitFarmerSave(docData) {
       const idx = state.farmers.findIndex(f => f.id === docData.id);
-      if (idx >= 0) state.farmers[idx] = docData;
-      else state.farmers.unshift(docData);
-
+      if (idx >= 0) state.farmers[idx] = docData; else state.farmers.unshift(docData);
       await cloudSet('farmers', docData.id, docData);
       await logAudit(editingFarmerId ? 'EDIT_FARMER' : 'ADD_FARMER', `${docData.name} (${docData.phone}) — ${docData.place}`);
       await recordPlaceVisit(docData.place);
-
-      haptic(25);
-      showSaveToast(editingFarmerId ? 'Farmer Updated!' : 'Saved Successfully!', `${docData.name} • ${docData.place}`);
-      resetFarmerForm();
-      refreshAllViews();
+      haptic(25); showSaveToast(editingFarmerId ? 'Farmer Updated!' : 'Saved!', `${docData.name} • ${docData.place}`);
+      resetFarmerForm(); refreshAllViews();
     }
 
     window.resetFarmerForm = function() {
@@ -1835,9 +1167,7 @@
       document.getElementById('farmerAltPhone').value = '';
       document.getElementById('phoneCount').textContent = '0/10';
       document.getElementById('dupWarn').classList.remove('show');
-      refInput.value = '';
-      refInput.dataset.selectedId = '';
-      updateRefBadge();
+      refInput.value = ''; refInput.dataset.selectedId = ''; updateRefBadge();
       document.getElementById('driverSelect').value = '';
       setQuickDate(0);
       document.getElementById('waReminderToggle').checked = true;
@@ -1849,19 +1179,15 @@
     window.openCompleteName = function(farmerId) {
       const f = state.farmers.find(x => x.id === farmerId);
       if (!f) return;
-      editingFarmerId = f.id;
-      setFormMode('farmer');
-      switchTab('quick-add');
+      editingFarmerId = f.id; setFormMode('farmer'); switchTab('quick-add');
       document.getElementById('farmerFormTitle').textContent = 'Complete / Edit Farmer';
       const nameEl = document.getElementById('farmerName');
       nameEl.value = f.needsName ? '' : f.name;
-      document.getElementById('farmerPhone').value = f.phone;
+      document.getElementById('farmerPhone').value = cleanPhone(f.phone);
       document.getElementById('phoneCount').textContent = `${cleanPhone(f.phone).length}/10`;
-      document.getElementById('farmerAltPhone').value = f.altPhone || '';
+      document.getElementById('farmerAltPhone').value = cleanPhone(f.altPhone || '');
       const ref = f.referredById ? state.farmers.find(x => x.id === f.referredById) : null;
-      refInput.value = ref ? ref.name : '';
-      refInput.dataset.selectedId = ref ? ref.id : '';
-      updateRefBadge();
+      refInput.value = ref ? ref.name : ''; refInput.dataset.selectedId = ref ? ref.id : ''; updateRefBadge();
       document.getElementById('driverSelect').value = f.driverId || '';
       document.getElementById('arrivalDate').value = f.expectedDate || todayIST();
       document.getElementById('waReminderToggle').checked = f.waReminder !== false;
@@ -1873,168 +1199,184 @@
 
     // Save Driver
     window.saveDriver = async function() {
-      if (currentUser && !currentUser.perms.canAddEdit) {
-        return alert('Permission denied: Admin has restricted adding/editing.');
-      }
+      if (currentUser && !currentUser.perms.canAddEdit) return alert('Permission denied.');
       const name = document.getElementById('driverName').value.trim();
       const phone = cleanPhone(document.getElementById('driverPhone').value);
       if (!name || phone.length !== 10) return alert('Enter driver name and 10-digit phone number.');
-
       const driverDoc = {
-        id: uid('d'),
-        name,
-        phone,
-        vehicle: document.getElementById('driverVehicle').value.trim().toUpperCase(),
-        place: currentPlace,
-        notes: document.getElementById('driverNotes').value.trim(),
-        visitDate: todayIST(),
-        createdBy: currentUser ? currentUser.id : 'pranav',
-        updatedAt: new Date().toISOString(),
-        deleted: false
+        id: uid('d'), name, phone, vehicle: document.getElementById('driverVehicle').value.trim().toUpperCase(),
+        place: currentPlace, notes: document.getElementById('driverNotes').value.trim(),
+        visitDate: todayIST(), createdBy: currentUser ? currentUser.id : 'pranav', updatedAt: new Date().toISOString(), deleted: false
       };
       state.drivers.unshift(driverDoc);
       await cloudSet('drivers', driverDoc.id, driverDoc);
       await logAudit('ADD_DRIVER', `${driverDoc.name} (${driverDoc.phone}) — ${driverDoc.place}`);
-      document.getElementById('driverName').value = '';
-      document.getElementById('driverPhone').value = '';
-      document.getElementById('driverVehicle').value = '';
-      document.getElementById('driverNotes').value = '';
-      populateDriverSelect();
-      haptic(25);
-      showSaveToast('Driver Saved!', `${driverDoc.name} • ${driverDoc.place}`);
+      document.getElementById('driverName').value = ''; document.getElementById('driverPhone').value = '';
+      document.getElementById('driverVehicle').value = ''; document.getElementById('driverNotes').value = '';
+      populateDriverSelect(); haptic(25); showSaveToast('Driver Saved!', `${driverDoc.name} • ${driverDoc.place}`);
       refreshAllViews();
     };
 
-    // Contact Import / Copy / Paste / vCard
+    // Contacts, Call, WhatsApp, vCard, ICS
     window.importFromContacts = async function(target) {
-      if (!('contacts' in navigator && 'ContactsManager' in window)) {
-        return alert('Direct Contact Picker is supported on Chrome for Android. On iPhone Safari, tap Paste after copying from Contacts.');
-      }
+      if (!('contacts' in navigator && 'ContactsManager' in window)) return alert('Direct Contact Picker is supported on Chrome for Android. On iPhone Safari, copy and tap Paste #.');
       try {
         const picked = await navigator.contacts.select(['name', 'tel'], { multiple: false });
         if (!picked || !picked.length) return;
-        const c = picked[0];
-        const nm = (c.name && c.name[0]) || '';
-        const ph = cleanPhone((c.tel && c.tel[0]) || '');
-        if (target === 'farmer') {
-          if (nm) document.getElementById('farmerName').value = nm;
-          if (ph) {
-            document.getElementById('farmerPhone').value = ph;
-            document.getElementById('farmerPhone').dispatchEvent(new Event('input'));
-          }
-        } else {
-          if (nm) document.getElementById('driverName').value = nm;
-          if (ph) document.getElementById('driverPhone').value = ph;
-        }
+        const c = picked[0], nm = (c.name && c.name[0]) || '', ph = cleanPhone((c.tel && c.tel[0]) || '');
+        if (target === 'farmer') { if (nm) document.getElementById('farmerName').value = nm; if (ph) { document.getElementById('farmerPhone').value = ph; document.getElementById('farmerPhone').dispatchEvent(new Event('input')); } }
+        else { if (nm) document.getElementById('driverName').value = nm; if (ph) document.getElementById('driverPhone').value = ph; }
         haptic(20);
       } catch {}
     };
-
     window.pasteInto = async function(id, isPhone = false) {
       try {
         const txt = await navigator.clipboard.readText();
         const el = document.getElementById(id);
         el.value = isPhone ? cleanPhone(txt) : txt.trim();
-        el.dispatchEvent(new Event('input'));
-        haptic(10);
-      } catch {
-        alert('Use long-press → Paste inside the box.');
-      }
+        el.dispatchEvent(new Event('input')); haptic(10);
+      } catch { alert('Use long-press → Paste inside the box.'); }
     };
-
-    window.copyFrom = async function(id) {
-      try {
-        await navigator.clipboard.writeText(document.getElementById(id).value);
-        haptic(10);
-      } catch {}
-    };
-
+    window.copyFrom = async function(id) { try { await navigator.clipboard.writeText(document.getElementById(id).value); haptic(10); } catch {} };
     window.saveToContactsVcf = function(name, phone, village, notes = '') {
       const clean = cleanPhone(phone);
-      const vcf = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        `FN:${name} (${village})`,
-        `TEL;TYPE=CELL:+91${clean}`,
-        `NOTE:${notes || 'APMC Hubballi FieldSync Contact'}`,
-        'END:VCARD'
-      ].join('\n');
-      const blob = new Blob([vcf], { type: 'text/vcard' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${name.replace(/[^a-z0-9]/gi, '_')}.vcf`;
-      a.click();
+      const vcf = ['BEGIN:VCARD','VERSION:3.0',`FN:${name} (${village})`,`TEL;TYPE=CELL:+91${clean}`,`NOTE:${notes || 'APMC Hubballi FieldSync'}`,'END:VCARD'].join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' })); a.download = `${name.replace(/[^a-z0-9]/gi, '_')}.vcf`; a.click();
       logAudit('SAVE_VCARD', `Exported vCard for ${name} (${clean})`);
     };
-
     window.openWhatsAppChat = function(name, phone, village, notes = '') {
       const clean = cleanPhone(phone);
       if (clean.length !== 10) return alert('Invalid 10-digit number.');
-      const msg = `Namaste ${name},\nFrom: Shri Gurushiddeshwar Trading Co. (APMC Hubballi)\nVillage: ${village}` +
-        (notes ? `\nDetails: ${notes}` : '');
+      const msg = `Namaste ${name},\nFrom: Shri Gurushiddeshwar Trading Co. (APMC Hubballi)\nVillage: ${village}` + (notes ? `\nDetails: ${notes}` : '');
       logAudit('WHATSAPP_OPEN', `Opened WhatsApp for ${name} (${clean})`);
       window.open(`https://wa.me/91${clean}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
-    window.downloadIcsReminder = function(name, phone, village, dateStr, notes = '') {
-      const dt = (dateStr || todayIST()).replace(/-/g, '');
+    // Call + Auto Post-Call Notes
+    window.startPhoneCall = async function(id, type, name, phone) {
       const clean = cleanPhone(phone);
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'BEGIN:VEVENT',
-        `DTSTART:${dt}T080000`,
-        `DTEND:${dt}T083000`,
-        `SUMMARY:FieldSync: ${name} (${village})`,
-        `DESCRIPTION:Phone: +91${clean}\\nWhatsApp: https://wa.me/91${clean}\\n${notes}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\n');
-      const blob = new Blob([ics], { type: 'text/calendar' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `reminder_${dt}.ics`;
-      a.click();
+      if (clean.length !== 10) return alert('Invalid 10-digit phone number.');
+      localStorage.setItem(LAST_CALL_KEY, JSON.stringify({ id, type, name, phone: clean, startedAt: Date.now() }));
+      await logAudit('CALL_OPEN', `Called ${type}: ${name} (${clean})`);
+      haptic(15);
+      window.location.href = `tel:+91${clean}`;
     };
+    function checkPendingCallNote() {
+      const raw = localStorage.getItem(LAST_CALL_KEY);
+      if (!raw) return;
+      try {
+        const info = JSON.parse(raw);
+        if (Date.now() - info.startedAt < 2 * 60 * 60 * 1000) openCallNoteModal(info);
+        else localStorage.removeItem(LAST_CALL_KEY);
+      } catch { localStorage.removeItem(LAST_CALL_KEY); }
+    }
+    function openCallNoteModal(info) {
+      document.getElementById('callNoteWho').innerHTML = `Just called <strong>${esc(info.name)}</strong> (+91 ${esc(info.phone)})`;
+      document.getElementById('callNoteText').value = '';
+      const rec = info.type === 'farmer' ? state.farmers.find(f => f.id === info.id) : null;
+      const wrap = document.getElementById('callNoteNameWrap');
+      if (rec && rec.needsName) { wrap.style.display = 'block'; document.getElementById('callNoteFarmerName').value = ''; }
+      else wrap.style.display = 'none';
+      document.getElementById('callNoteModal').classList.add('open');
+    }
+    window.closeCallNoteModal = function() { localStorage.removeItem(LAST_CALL_KEY); closeModal('callNoteModal'); };
+    window.appendCallChip = function(text) { const ta = document.getElementById('callNoteText'); ta.value = ta.value ? `${ta.value}, ${text}` : text; haptic(8); };
+    window.saveCallNote = async function() {
+      const raw = localStorage.getItem(LAST_CALL_KEY);
+      if (!raw) return closeCallNoteModal();
+      const info = JSON.parse(raw);
+      const noteText = document.getElementById('callNoteText').value.trim();
+      const newName = document.getElementById('callNoteFarmerName').value.trim();
+      const formattedNote = noteText ? `[Call ${formatDateShort(todayIST())} ${formatTimeIST(Date.now())}] ${noteText}` : '';
+      if (info.type === 'farmer') {
+        const f = state.farmers.find(x => x.id === info.id);
+        if (f) {
+          if (newName) { f.name = newName; f.needsName = false; }
+          if (formattedNote) f.notes = [f.notes, formattedNote].filter(Boolean).join('\n');
+          f.updatedAt = new Date().toISOString();
+          await cloudSet('farmers', f.id, f);
+        }
+      } else {
+        const d = state.drivers.find(x => x.id === info.id);
+        if (d && formattedNote) { d.notes = [d.notes, formattedNote].filter(Boolean).join('\n'); d.updatedAt = new Date().toISOString(); await cloudSet('drivers', d.id, d); }
+      }
+      await logAudit('CALL_NOTE', `${info.name} (${info.phone}): ${noteText || 'Updated name'}`);
+      localStorage.removeItem(LAST_CALL_KEY); closeModal('callNoteModal');
+      haptic(20); showSaveToast('Call Note Saved!', info.name); refreshAllViews();
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkPendingCallNote(); });
+
+    window.downloadIcsReminder = function(name, phone, village, dateStr, notes = '') {
+      const dt = (dateStr || todayIST()).replace(/-/g, ''), clean = cleanPhone(phone);
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`DTSTART:${dt}T080000`,`DTEND:${dt}T083000`,`SUMMARY:FieldSync: ${name} (${village})`,`DESCRIPTION:Phone: +91${clean}\\nWhatsApp: https://wa.me/91${clean}\\n${notes}`,'END:VEVENT','END:VCALENDAR'].join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `reminder_${dt}.ics`; a.click();
+    };
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      const digitsQ = q.replace(/\D/g, '');
+      const text = [item.name, item.phone, item.altPhone, item.place, item.notes, item.vehicle].filter(Boolean).join(' ').toLowerCase();
+      return text.includes(q) || (digitsQ.length >= 2 && cleanPhone(item.phone).includes(digitsQ));
+    }
 
     // Reminders
     window.setRemFilter = function(f, btn) {
       remFilter = f;
-      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#remFilterPills .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      renderReminders();
+      const panel = document.getElementById('remDatePanel'), specWrap = document.getElementById('remSpecificWrap'), rangeWrap = document.getElementById('remRangeWrap');
+      if (f === 'specific') { panel.classList.add('open'); specWrap.style.display = 'block'; rangeWrap.style.display = 'none'; if (!document.getElementById('remSpecificDate').value) document.getElementById('remSpecificDate').value = todayIST(); }
+      else if (f === 'range') { panel.classList.add('open'); specWrap.style.display = 'none'; rangeWrap.style.display = 'grid'; if (!document.getElementById('remRangeFrom').value) document.getElementById('remRangeFrom').value = todayIST(); if (!document.getElementById('remRangeTo').value) document.getElementById('remRangeTo').value = addDaysIST(7); }
+      else panel.classList.remove('open');
+      renderReminders(); haptic(8);
     };
 
     function renderReminders() {
-      const today = todayIST();
-      const tomorrow = addDaysIST(1);
-      const list = state.farmers.filter(f => {
+      const today = todayIST(), tomorrow = addDaysIST(1), weekEnd = addDaysIST(7);
+      const q = (document.getElementById('remSearch').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('remSort').value;
+      const specDate = document.getElementById('remSpecificDate').value;
+      const rangeFrom = document.getElementById('remRangeFrom').value;
+      const rangeTo = document.getElementById('remRangeTo').value;
+
+      let list = state.farmers.filter(f => {
         if (f.deleted || f.waReminder === false) return false;
+        if (!matchesQuery(f, q)) return false;
         if (remFilter === 'today') return f.expectedDate === today;
         if (remFilter === 'overdue') return f.expectedDate < today;
         if (remFilter === 'tomorrow') return f.expectedDate === tomorrow;
+        if (remFilter === 'week') return f.expectedDate >= today && f.expectedDate <= weekEnd;
+        if (remFilter === 'specific') return !specDate || f.expectedDate === specDate;
+        if (remFilter === 'range') { if (rangeFrom && f.expectedDate < rangeFrom) return false; if (rangeTo && f.expectedDate > rangeTo) return false; return true; }
         return f.expectedDate >= today;
       });
+      list.sort((a, b) => {
+        if (sortBy === 'dateDesc') return (b.expectedDate || '').localeCompare(a.expectedDate || '');
+        if (sortBy === 'nameAsc') return (a.name || '').localeCompare(b.name || '');
+        if (sortBy === 'placeAsc') return (a.place || '').localeCompare(b.place || '');
+        return (a.expectedDate || '').localeCompare(b.expectedDate || '');
+      });
+      document.getElementById('remCountText').textContent = `${list.length} reminder${list.length === 1 ? '' : 's'}`;
       const el = document.getElementById('remindersList');
-      if (!list.length) {
-        el.innerHTML = `<div class="empty-state">No reminders in this filter.</div>`;
-        return;
-      }
+      if (!list.length) { el.innerHTML = `<div class="empty-state">No reminders found for this filter.</div>`; return; }
       el.innerHTML = list.map(f => `
-        <div class="rec-card">
-          <div class="rec-head">
-            <div>
-              <div class="rec-name">${esc(f.name)}</div>
-              <div class="rec-meta">📍 ${esc(f.place)} • 📅 ${esc(f.expectedDate)} • 📞 ${esc(f.phone)}</div>
+        <div class="list-card" onclick="openProfile('${esc(f.id)}')">
+          <div class="list-card-top">
+            <div class="list-card-left">
+              <div class="avatar ${f.needsName ? 'pending' : ''}">${esc(initials(f.name))}</div>
+              <div style="min-width:0;flex:1;">
+                <div class="card-title">${esc(f.name)}</div>
+                <div class="card-sub">${esc(f.place)} • <span class="tabular">${esc(f.phone)}</span></div>
+              </div>
             </div>
-            ${f.needsName ? '<span class="badge badge-amber">Pending Name</span>' : ''}
+            <div class="card-actions-compact" onclick="event.stopPropagation()">
+              <button type="button" class="quick-icon-btn" onclick="startPhoneCall('${esc(f.id)}','farmer','${esc(f.name)}','${esc(f.phone)}')">📞</button>
+              <button type="button" class="quick-icon-btn wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">💬</button>
+            </div>
           </div>
-          ${f.notes ? `<div class="rec-meta" style="margin-top:4px;">${esc(f.notes)}</div>` : ''}
-          <div class="rec-actions">
-            <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">WhatsApp</button>
-            <a class="btn-secondary" style="text-decoration:none;" href="tel:+91${esc(f.phone)}">Call</a>
-            <button type="button" class="btn-secondary" onclick="downloadIcsReminder('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.expectedDate)}','${esc(f.notes)}')">Calendar Alert</button>
-            ${f.needsName ? `<button type="button" class="btn-change" onclick="openCompleteName('${esc(f.id)}')">Complete Name</button>` : ''}
+          <div class="list-card-foot">
+            <span class="${f.expectedDate < today ? 'badge badge-red' : 'badge badge-navy'}">${esc(formatDateShort(f.expectedDate))}</span>
+            ${f.needsName ? '<span class="badge badge-amber">Pending Name</span>' : '<span>Tap for details ›</span>'}
           </div>
         </div>
       `).join('');
@@ -2043,77 +1385,76 @@
     // Directory
     window.setDirFilter = function(f, btn) {
       dirFilter = f;
-      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderDirectory();
+      document.querySelectorAll('#dirFilterPills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); renderDirectory(); haptic(8);
     };
 
     function renderDirectory() {
       const q = (document.getElementById('dirSearch').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('dirSort').value;
       const el = document.getElementById('directoryList');
 
       if (dirFilter === 'drivers') {
-        const drs = state.drivers.filter(d => !d.deleted && (!q || d.name.toLowerCase().includes(q) || String(d.phone).includes(q) || String(d.vehicle||'').toLowerCase().includes(q)));
+        let drs = state.drivers.filter(d => !d.deleted && matchesQuery(d, q));
+        drs.sort((a, b) => sortBy === 'nameAsc' ? (a.name || '').localeCompare(b.name || '') : sortBy === 'placeAsc' ? (a.place || '').localeCompare(b.place || '') : (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+        document.getElementById('dirCountText').textContent = `${drs.length} driver${drs.length === 1 ? '' : 's'}`;
         if (!drs.length) { el.innerHTML = `<div class="empty-state">No drivers found.</div>`; return; }
         el.innerHTML = drs.map(d => {
-          const linkedFarmers = state.farmers.filter(f => !f.deleted && f.driverId === d.id);
+          const count = state.farmers.filter(f => !f.deleted && f.driverId === d.id).length;
           return `
-            <div class="rec-card">
-              <div class="rec-head">
-                <div>
-                  <div class="rec-name">🚚 ${esc(d.name)}</div>
-                  <div class="rec-meta">${esc(d.vehicle || 'No vehicle')} • 📍 ${esc(d.place)} • 📞 ${esc(d.phone)}</div>
+            <div class="list-card" onclick="openDriverProfile('${esc(d.id)}')">
+              <div class="list-card-top">
+                <div class="list-card-left">
+                  <div class="avatar driver">🚚</div>
+                  <div style="min-width:0;flex:1;">
+                    <div class="card-title">${esc(d.name)}</div>
+                    <div class="card-sub">${esc(d.vehicle || d.place)} • <span class="tabular">${esc(d.phone)}</span></div>
+                  </div>
                 </div>
-                <span class="badge badge-navy">${linkedFarmers.length} farmers</span>
+                <div class="card-actions-compact" onclick="event.stopPropagation()">
+                  <button type="button" class="quick-icon-btn" onclick="startPhoneCall('${esc(d.id)}','driver','${esc(d.name)}','${esc(d.phone)}')">📞</button>
+                  <button type="button" class="quick-icon-btn wa" onclick="openWhatsAppChat('${esc(d.name)}','${esc(d.phone)}','${esc(d.place)}','${esc(d.vehicle)}')">💬</button>
+                </div>
               </div>
-              ${linkedFarmers.length ? `<div class="rec-meta" style="margin-top:4px;">Hauling for: ${linkedFarmers.map(f=>esc(f.name)).join(', ')}</div>` : ''}
-              <div class="rec-actions">
-                <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(d.name)}','${esc(d.phone)}','${esc(d.place)}','${esc(d.vehicle)}')">WhatsApp</button>
-                <a class="btn-secondary" style="text-decoration:none;" href="tel:+91${esc(d.phone)}">Call</a>
-                <button type="button" class="btn-secondary" onclick="saveToContactsVcf('${esc(d.name)}','${esc(d.phone)}','${esc(d.place)}','Driver ${esc(d.vehicle)}')">Save Contact</button>
-              </div>
-            </div>
-          `;
+              <div class="list-card-foot"><span class="badge badge-navy">${count} farmer${count === 1 ? '' : 's'} linked</span><span>Tap for details ›</span></div>
+            </div>`;
         }).join('');
         return;
       }
 
-      const list = state.farmers.filter(f => {
+      let list = state.farmers.filter(f => {
         if (f.deleted) return false;
         if (dirFilter === 'pending' && !f.needsName) return false;
         if (dirFilter === 'place' && f.place !== currentPlace) return false;
-        if (!q) return true;
-        return f.name.toLowerCase().includes(q) || String(f.phone).includes(q) || f.place.toLowerCase().includes(q);
+        return matchesQuery(f, q);
       });
-
-      if (!list.length) {
-        el.innerHTML = `<div class="empty-state">No farmers match this filter.</div>`;
-        return;
-      }
-
-      el.innerHTML = list.map(f => {
-        const ref = f.referredById ? state.farmers.find(x => !x.deleted && x.id === f.referredById) : null;
-        return `
-          <div class="rec-card">
-            <div class="rec-head">
-              <div>
-                <div class="rec-name">${esc(f.name)}</div>
-                <div class="rec-meta">📍 ${esc(f.place)} • 📞 ${esc(f.phone)}</div>
+      list.sort((a, b) => sortBy === 'nameAsc' ? (a.name || '').localeCompare(b.name || '') : sortBy === 'placeAsc' ? (a.place || '').localeCompare(b.place || '') : sortBy === 'dateAsc' ? (a.expectedDate || '').localeCompare(b.expectedDate || '') : (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+      document.getElementById('dirCountText').textContent = `${list.length} farmer${list.length === 1 ? '' : 's'}`;
+      if (!list.length) { el.innerHTML = `<div class="empty-state">No farmers match your search.</div>`; return; }
+      el.innerHTML = list.map(f => `
+        <div class="list-card" onclick="openProfile('${esc(f.id)}')">
+          <div class="list-card-top">
+            <div class="list-card-left">
+              <div class="avatar ${f.needsName ? 'pending' : ''}">${esc(initials(f.name))}</div>
+              <div style="min-width:0;flex:1;">
+                <div class="card-title">${esc(f.name)}</div>
+                <div class="card-sub">${esc(f.place)} • <span class="tabular">${esc(f.phone)}</span></div>
               </div>
-              ${f.needsName ? '<span class="badge badge-amber">Pending Name</span>' : ''}
             </div>
-            ${ref ? `<div style="margin-top:4px;"><span class="badge badge-gold">Referred by: ${esc(ref.name)}</span></div>` : ''}
-            <div class="rec-actions">
-              <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">WhatsApp</button>
-              <a class="btn-secondary" style="text-decoration:none;" href="tel:+91${esc(f.phone)}">Call</a>
-              <button type="button" class="btn-secondary" onclick="openProfile('${esc(f.id)}')">View</button>
-              ${f.needsName ? `<button type="button" class="btn-change" onclick="openCompleteName('${esc(f.id)}')">Complete Name</button>` : ''}
+            <div class="card-actions-compact" onclick="event.stopPropagation()">
+              <button type="button" class="quick-icon-btn" onclick="startPhoneCall('${esc(f.id)}','farmer','${esc(f.name)}','${esc(f.phone)}')">📞</button>
+              <button type="button" class="quick-icon-btn wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">💬</button>
             </div>
           </div>
-        `;
-      }).join('');
+          <div class="list-card-foot">
+            ${f.needsName ? '<span class="badge badge-amber">Pending Name</span>' : `<span class="badge badge-gold">${esc(formatDateShort(f.expectedDate))}</span>`}
+            <span>Tap for details ›</span>
+          </div>
+        </div>
+      `).join('');
     }
 
+    // Popups
     window.openProfile = async function(id) {
       const f = state.farmers.find(x => x.id === id);
       if (!f) return;
@@ -2121,26 +1462,49 @@
       const ref = f.referredById ? state.farmers.find(x => !x.deleted && x.id === f.referredById) : null;
       const made = state.farmers.filter(x => !x.deleted && x.referredById && x.referredById === f.id);
       const drv = f.driverId ? state.drivers.find(d => d.id === f.driverId) : null;
-
       document.getElementById('profileTitle').textContent = f.name;
       document.getElementById('profileBody').innerHTML = `
-        <div class="rec-meta" style="margin-bottom:12px;">
-          <div><strong>Phone:</strong> +91 ${esc(f.phone)}</div>
-          ${f.altPhone ? `<div><strong>Alt Phone:</strong> +91 ${esc(f.altPhone)}</div>` : ''}
-          <div><strong>Village:</strong> ${esc(f.place)}</div>
-          <div><strong>Expected Arrival:</strong> ${esc(f.expectedDate)}</div>
-          ${drv ? `<div><strong>Driver:</strong> ${esc(drv.name)} (${esc(drv.vehicle || drv.phone)})</div>` : ''}
-          ${ref ? `<div><strong>Referred By:</strong> ${esc(ref.name)}</div>` : ''}
-          ${made.length ? `<div><strong>Farmers Referred (${made.length}):</strong> ${made.map(m => esc(m.name)).join(', ')}</div>` : ''}
-          ${f.notes ? `<div style="margin-top:6px;"><strong>Notes:</strong> ${esc(f.notes)}</div>` : ''}
+        <div class="detail-grid">
+          <div class="detail-row"><span class="detail-key">Phone</span><span class="detail-val tabular">+91 ${esc(f.phone)}</span></div>
+          ${f.altPhone ? `<div class="detail-row"><span class="detail-key">Alt Phone</span><span class="detail-val tabular">+91 ${esc(f.altPhone)}</span></div>` : ''}
+          <div class="detail-row"><span class="detail-key">Village</span><span class="detail-val">${esc(f.place)}</span></div>
+          <div class="detail-row"><span class="detail-key">Expected Arrival</span><span class="detail-val">${esc(f.expectedDate || '—')}</span></div>
+          ${drv ? `<div class="detail-row"><span class="detail-key">Driver</span><span class="detail-val">${esc(drv.name)}${drv.vehicle ? ' ('+esc(drv.vehicle)+')' : ''}</span></div>` : ''}
+          ${ref ? `<div class="detail-row"><span class="detail-key">Referred By</span><span class="detail-val">${esc(ref.name)}</span></div>` : ''}
+          ${made.length ? `<div class="detail-row"><span class="detail-key">Referred (${made.length})</span><span class="detail-val">${made.map(m => esc(m.name)).join(', ')}</span></div>` : ''}
+          ${f.notes ? `<div class="detail-row" style="flex-direction:column;gap:4px;"><span class="detail-key">Notes &amp; Call Log</span><span class="detail-val" style="text-align:left;white-space:pre-wrap;font-weight:500;">${esc(f.notes)}</span></div>` : ''}
         </div>
-        <div class="rec-actions">
-          <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">Open WhatsApp</button>
-          <button type="button" class="btn-secondary" onclick="saveToContactsVcf('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">Save to Contacts</button>
-          <button type="button" class="btn-change" onclick="closeModal('profileModal');openCompleteName('${esc(f.id)}')">Edit</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">💬 WhatsApp</button>
+          <button type="button" class="btn-secondary" onclick="startPhoneCall('${esc(f.id)}','farmer','${esc(f.name)}','${esc(f.phone)}')">📞 Call &amp; Note</button>
+          <button type="button" class="btn-secondary" onclick="saveToContactsVcf('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.notes)}')">Save Contact</button>
+          <button type="button" class="btn-secondary" onclick="downloadIcsReminder('${esc(f.name)}','${esc(f.phone)}','${esc(f.place)}','${esc(f.expectedDate)}','${esc(f.notes)}')">Calendar Alert</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-primary" style="flex:1;" onclick="closeModal('profileModal');openCompleteName('${esc(f.id)}')">${f.needsName ? 'Complete Name' : 'Edit Farmer'}</button>
           ${(currentUser && currentUser.perms.canDelete) ? `<button type="button" class="btn-danger" onclick="softDeleteFarmer('${esc(f.id)}')">Delete</button>` : ''}
+        </div>`;
+      document.getElementById('profileModal').classList.add('open');
+    };
+
+    window.openDriverProfile = function(id) {
+      const d = state.drivers.find(x => x.id === id);
+      if (!d) return;
+      const linked = state.farmers.filter(f => !f.deleted && f.driverId === d.id);
+      document.getElementById('profileTitle').textContent = d.name;
+      document.getElementById('profileBody').innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-row"><span class="detail-key">Phone</span><span class="detail-val tabular">+91 ${esc(d.phone)}</span></div>
+          <div class="detail-row"><span class="detail-key">Vehicle</span><span class="detail-val">${esc(d.vehicle || '—')}</span></div>
+          <div class="detail-row"><span class="detail-key">Base Village</span><span class="detail-val">${esc(d.place)}</span></div>
+          ${linked.length ? `<div class="detail-row" style="flex-direction:column;gap:4px;"><span class="detail-key">Hauling For (${linked.length})</span><span class="detail-val" style="text-align:left;">${linked.map(f=>esc(f.name)).join(', ')}</span></div>` : ''}
+          ${d.notes ? `<div class="detail-row" style="flex-direction:column;gap:4px;"><span class="detail-key">Notes</span><span class="detail-val" style="text-align:left;white-space:pre-wrap;font-weight:500;">${esc(d.notes)}</span></div>` : ''}
         </div>
-      `;
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn-wa" onclick="openWhatsAppChat('${esc(d.name)}','${esc(d.phone)}','${esc(d.place)}','${esc(d.vehicle)}')">💬 WhatsApp</button>
+          <button type="button" class="btn-secondary" onclick="startPhoneCall('${esc(d.id)}','driver','${esc(d.name)}','${esc(d.phone)}')">📞 Call &amp; Note</button>
+          <button type="button" class="btn-secondary" style="grid-column:span 2;" onclick="saveToContactsVcf('${esc(d.name)}','${esc(d.phone)}','${esc(d.place)}','Driver ${esc(d.vehicle)}')">Save Driver to Contacts</button>
+        </div>`;
       document.getElementById('profileModal').classList.add('open');
     };
 
@@ -2148,12 +1512,10 @@
       if (!confirm('Move this farmer to trash?')) return;
       const f = state.farmers.find(x => x.id === id);
       if (!f) return;
-      f.deleted = true;
-      f.updatedAt = new Date().toISOString();
+      f.deleted = true; f.updatedAt = new Date().toISOString();
       await cloudSet('farmers', f.id, f);
       await logAudit('DELETE_FARMER', `Soft deleted ${f.name} (${f.phone})`);
-      closeModal('profileModal');
-      refreshAllViews();
+      closeModal('profileModal'); refreshAllViews();
     };
 
     // History
@@ -2161,195 +1523,88 @@
       const dateInput = document.getElementById('historyDate');
       if (!dateInput.value) dateInput.value = todayIST();
       const selDate = dateInput.value;
-
+      const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
       const dayLogs = state.visitLogs.filter(v => v.date === selDate);
-      const uniquePlaces = new Set();
-      dayLogs.forEach(l => (l.stops || []).forEach(s => uniquePlaces.add(s.place)));
-
+      const uniquePlaces = new Set(); dayLogs.forEach(l => (l.stops || []).forEach(s => uniquePlaces.add(s.place)));
       const dayFarmers = state.farmers.filter(f => !f.deleted && f.visitDate === selDate);
       const dayDrivers = state.drivers.filter(d => !d.deleted && d.visitDate === selDate);
-
       document.getElementById('histPlacesCount').textContent = uniquePlaces.size;
       document.getElementById('histFarmersCount').textContent = dayFarmers.length;
       document.getElementById('histDriversCount').textContent = dayDrivers.length;
-
+      const filteredLogs = dayLogs.filter(l => !q || (l.userName || '').toLowerCase().includes(q) || (l.stops || []).map(s => s.place).join(' ').toLowerCase().includes(q));
       const el = document.getElementById('historyRoutes');
-      if (!dayLogs.length) {
-        el.innerHTML = `<div class="empty-state">No visits logged for ${esc(selDate)}.</div>`;
-        return;
-      }
-      el.innerHTML = dayLogs.map(l => {
-        const count = dayFarmers.filter(f => f.createdBy === l.userId).length;
-        const route = (l.stops || []).map(s => `${esc(s.place)} (${formatTimeIST(s.time)})`).join(' → ');
-        return `
-          <div class="rec-card">
-            <div class="rec-head">
-              <div class="rec-name">👤 ${esc(l.userName)}</div>
-              <span class="badge badge-gold">${count} farmers</span>
-            </div>
-            <div class="rec-meta">Route: ${route || '—'}</div>
+      if (!filteredLogs.length) { el.innerHTML = `<div class="empty-state">No visits logged for ${esc(selDate)}.</div>`; return; }
+      el.innerHTML = filteredLogs.map(l => `
+        <div class="list-card" style="cursor:default;">
+          <div class="list-card-top">
+            <div class="card-title">👤 ${esc(l.userName)}</div>
+            <span class="badge badge-gold">${dayFarmers.filter(f => f.createdBy === l.userId).length} farmers</span>
           </div>
-        `;
-      }).join('');
+          <div class="card-sub" style="white-space:normal;margin-top:6px;">Route: ${(l.stops || []).map(s => `${esc(s.place)} (${formatTimeIST(s.time)})`).join(' → ') || '—'}</div>
+        </div>
+      `).join('');
     }
 
-    // Admin Panel (ONLY for pranav)
+    // Admin
     function renderAdminPanel() {
       if (!currentUser || currentUser.role !== 'admin') return;
-      const uEl = document.getElementById('adminUsersList');
-      uEl.innerHTML = Object.values(state.users).map(u => `
-        <div class="rec-card" style="box-shadow:none;background:#F8F6F1;">
-          <div class="rec-head">
-            <div>
-              <div class="rec-name">${esc(u.name)} <span style="font-size:12px;color:var(--muted);">(@${esc(u.id)})</span></div>
-              <div class="rec-meta">Role: ${esc(u.role.toUpperCase())} • PIN: ${esc(u.pin)}</div>
-            </div>
-            ${u.id !== 'pranav' ? `
-              <button type="button" class="mini-chip-btn" onclick="toggleUserEnabled('${esc(u.id)}')">${u.enabled ? 'Disable' : 'Enable'}</button>
-            ` : '<span class="badge badge-gold">Master</span>'}
+      document.getElementById('adminUsersList').innerHTML = Object.values(state.users).map(u => `
+        <div class="card" style="box-shadow:none;background:var(--surface);padding:12px;margin-bottom:9px;">
+          <div class="list-card-top">
+            <div><div class="card-title">${esc(u.name)} <span style="font-size:12px;color:var(--muted);">(@${esc(u.id)})</span></div><div class="card-sub">Role: ${esc(u.role.toUpperCase())} • PIN: ${esc(u.pin)}</div></div>
+            ${u.id !== 'pranav' ? `<button type="button" class="mini-chip-btn" onclick="toggleUserEnabled('${esc(u.id)}')">${u.enabled ? 'Disable' : 'Enable'}</button>` : '<span class="badge badge-gold">Master</span>'}
           </div>
-          ${u.id !== 'pranav' ? `
-            <div class="perm-row">
-              <span>Add / Edit Entries</span>
-              <input type="checkbox" ${u.perms.canAddEdit?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canAddEdit',this.checked)" />
-            </div>
-            <div class="perm-row">
-              <span>Delete Records</span>
-              <input type="checkbox" ${u.perms.canDelete?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canDelete',this.checked)" />
-            </div>
-            <div class="perm-row">
-              <span>Export / Download CSV</span>
-              <input type="checkbox" ${u.perms.canExport?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canExport',this.checked)" />
-            </div>
-          ` : ''}
-        </div>
-      `).join('');
-
+          ${u.id !== 'pranav' ? `<div style="margin-top:8px;"><div class="perm-row"><span>Add / Edit Entries</span><input type="checkbox" ${u.perms.canAddEdit?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canAddEdit',this.checked)" /></div><div class="perm-row"><span>Delete Records</span><input type="checkbox" ${u.perms.canDelete?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canDelete',this.checked)" /></div><div class="perm-row"><span>Export / Download CSV</span><input type="checkbox" ${u.perms.canExport?'checked':''} onchange="updateUserPerm('${esc(u.id)}','canExport',this.checked)" /></div></div>` : ''}
+        </div>`).join('');
+      const q = (document.getElementById('auditSearch').value || '').trim().toLowerCase();
+      const logs = state.auditLogs.filter(a => !q || [a.userName, a.action, a.details].join(' ').toLowerCase().includes(q)).slice(0, 80);
       const aEl = document.getElementById('adminAuditList');
-      if (!state.auditLogs.length) {
-        aEl.innerHTML = `<div class="empty-state">No activity yet.</div>`;
-        return;
-      }
-      aEl.innerHTML = state.auditLogs.slice(0, 80).map(a => `
-        <div class="audit-item">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <strong>${esc(a.userName)} • ${esc(a.action)}</strong>
-            <span style="font-size:11px;color:var(--muted);">${formatTimeIST(a.ts)}</span>
-          </div>
-          <div style="color:var(--muted);font-size:12px;">${esc(a.details)}</div>
-        </div>
-      `).join('');
+      if (!logs.length) { aEl.innerHTML = `<div class="empty-state">No matching logs.</div>`; return; }
+      aEl.innerHTML = logs.map(a => `<div class="audit-item"><div style="display:flex;justify-content:space-between;gap:8px;"><strong>${esc(a.userName)} • ${esc(a.action)}</strong><span style="font-size:11px;color:var(--muted);">${formatTimeIST(a.ts)}</span></div><div style="color:var(--muted);font-size:12px;">${esc(a.details)}</div></div>`).join('');
     }
+    window.toggleUserEnabled = async function(id) { const u = state.users[id]; if (!u) return; u.enabled = !u.enabled; await cloudSet('app_users', id, u); await logAudit('ADMIN_USER_TOGGLE', `${u.name}: ${u.enabled ? 'Enabled' : 'Disabled'}`); renderAdminPanel(); };
+    window.updateUserPerm = async function(id, perm, val) { const u = state.users[id]; if (!u) return; u.perms[perm] = val; await cloudSet('app_users', id, u); await logAudit('ADMIN_PERM', `${u.name}: ${perm} = ${val}`); };
 
-    window.toggleUserEnabled = async function(id) {
-      const u = state.users[id];
-      if (!u) return;
-      u.enabled = !u.enabled;
-      await cloudSet('app_users', id, u);
-      await logAudit('ADMIN_USER_TOGGLE', `${u.name} set to ${u.enabled ? 'Enabled' : 'Disabled'}`);
-      renderAdminPanel();
-    };
-
-    window.updateUserPerm = async function(id, perm, val) {
-      const u = state.users[id];
-      if (!u) return;
-      u.perms[perm] = val;
-      await cloudSet('app_users', id, u);
-      await logAudit('ADMIN_PERM', `${u.name}: ${perm} = ${val}`);
-    };
-
-    // Export CSV (PIN Protected)
+    // Export CSV
     window.openExportModal = function() {
-      if (currentUser && !currentUser.perms.canExport) {
-        return alert('Permission denied: Only Admin or authorized staff can export data.');
-      }
-      const sel = document.getElementById('expPlace');
-      sel.innerHTML = `<option value="ALL">All Villages</option>` +
-        state.places.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-      document.getElementById('expFrom').value = addDaysIST(-30);
-      document.getElementById('expTo').value = todayIST();
-      document.getElementById('expPin').value = '';
+      if (currentUser && !currentUser.perms.canExport) return alert('Permission denied.');
+      document.getElementById('expPlace').innerHTML = `<option value="ALL">All Villages</option>` + state.places.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+      document.getElementById('expFrom').value = addDaysIST(-30); document.getElementById('expTo').value = todayIST(); document.getElementById('expPin').value = '';
       document.getElementById('exportModal').classList.add('open');
     };
-
     window.executeCsvExport = async function() {
       const pin = document.getElementById('expPin').value.trim();
-      if (pin !== (state.users.pranav.pin || '1234')) {
-        haptic(40);
-        return alert('Incorrect Admin Download PIN.');
-      }
-      const place = document.getElementById('expPlace').value;
-      const from = document.getElementById('expFrom').value;
-      const to = document.getElementById('expTo').value;
-
-      const rows = state.farmers.filter(f => {
-        if (f.deleted) return false;
-        if (place !== 'ALL' && f.place !== place) return false;
-        if (from && f.visitDate < from) return false;
-        if (to && f.visitDate > to) return false;
-        return true;
-      });
-
-      const header = ['Name','Phone','Alt Phone','Village','Referred By','Driver','Expected Date','Visit Date','Notes','Added By'];
-      const csvRows = [header.join(',')];
+      if (pin !== (state.users.pranav.pin || '1234')) { haptic(40); return alert('Incorrect Admin Download PIN.'); }
+      const place = document.getElementById('expPlace').value, from = document.getElementById('expFrom').value, to = document.getElementById('expTo').value;
+      const rows = state.farmers.filter(f => !f.deleted && (place === 'ALL' || f.place === place) && (!from || f.visitDate >= from) && (!to || f.visitDate <= to));
+      const csvRows = [['Name','Phone','Alt Phone','Village','Referred By','Driver','Expected Date','Visit Date','Notes','Added By'].join(',')];
       rows.forEach(f => {
         const ref = f.referredById ? state.farmers.find(x => x.id === f.referredById) : null;
         const drv = f.driverId ? state.drivers.find(d => d.id === f.driverId) : null;
-        csvRows.push([
-          f.name, f.phone, f.altPhone || '', f.place,
-          ref ? ref.name : '', drv ? drv.name : '',
-          f.expectedDate || '', f.visitDate || '', f.notes || '', f.createdBy || ''
-        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        csvRows.push([f.name, f.phone, f.altPhone || '', f.place, ref ? ref.name : '', drv ? drv.name : '', f.expectedDate || '', f.visitDate || '', f.notes || '', f.createdBy || ''].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
       });
-
-      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `fieldsync_${place}_${todayIST()}.csv`;
-      a.click();
-      await logAudit('EXPORT_CSV', `Exported ${rows.length} rows (${place}, ${from} to ${to})`);
-      closeModal('exportModal');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = `fieldsync_${place}_${todayIST()}.csv`; a.click();
+      await logAudit('EXPORT_CSV', `Exported ${rows.length} rows (${place}, ${from} to ${to})`); closeModal('exportModal');
     };
 
-    function refreshAllViews() {
-      populateDriverSelect();
-      renderReminders();
-      renderDirectory();
-      renderHistory();
-      renderAdminPanel();
-    }
+    function refreshAllViews() { populateDriverSelect(); renderReminders(); renderDirectory(); renderHistory(); renderAdminPanel(); }
 
-    // Keyboard Flow & Auto-Hide Bottom Nav
+    // Keyboard flow & auto-hide bottom nav
     const formOrder = ['farmerName','farmerPhone','farmerAltPhone','referredByInput','driverSelect','arrivalDate','farmerNotes'];
     formOrder.forEach((id, idx) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener('focus', () => {
-        document.body.classList.add('keyboard-open');
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 180);
-      });
-      el.addEventListener('blur', () => {
-        setTimeout(() => {
-          const active = document.activeElement;
-          if (!active || !['INPUT','TEXTAREA','SELECT'].includes(active.tagName)) {
-            document.body.classList.remove('keyboard-open');
-          }
-        }, 120);
-      });
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') {
-          e.preventDefault();
-          const next = document.getElementById(formOrder[idx + 1]);
-          if (next) next.focus();
-          else el.blur();
-        }
-      });
+      const el = document.getElementById(id); if (!el) return;
+      el.addEventListener('focus', () => { document.body.classList.add('keyboard-open'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 180); });
+      el.addEventListener('blur', () => { setTimeout(() => { const a = document.activeElement; if (!a || !['INPUT','TEXTAREA','SELECT'].includes(a.tagName)) document.body.classList.remove('keyboard-open'); }, 120); });
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') { e.preventDefault(); const n = document.getElementById(formOrder[idx + 1]); if (n) n.focus(); else el.blur(); } });
     });
 
-    // Boot
     (function boot() {
-      setQuickDate(0);
-      document.getElementById('historyDate').value = todayIST();
+      bindPhoneInput('farmerPhone'); bindPhoneInput('farmerAltPhone'); bindPhoneInput('driverPhone');
+      bindInstantSearch('remSearch', 'remSearchClear', renderReminders);
+      bindInstantSearch('dirSearch', 'dirSearchClear', renderDirectory);
+      bindInstantSearch('histSearch', 'histSearchClear', renderHistory);
+      bindInstantSearch('auditSearch', 'auditSearchClear', renderAdminPanel);
+      setQuickDate(0); document.getElementById('historyDate').value = todayIST();
       loadLocalCache();
       const savedUserId = localStorage.getItem(USER_KEY);
       if (savedUserId && state.users[savedUserId] && state.users[savedUserId].enabled) {
@@ -2357,8 +1612,7 @@
         document.getElementById('loginScreen').classList.add('hidden');
         applyUserUI();
       }
-      refreshAllViews();
-      initFirebase();
+      refreshAllViews(); initFirebase();
     })();
   </script>
 </body>
